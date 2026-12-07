@@ -1,0 +1,50 @@
+# One coherent stack for three models that pin conflicting versions.
+#
+# The YuE2 package has the strictest pins (torch 2.10.0, transformers 4.57.6,
+# numpy 2.2.6, accelerate 1.13.0), so it is installed first and everything else
+# is fitted around it. ACE-Step pins transformers 4.50.0 and SheetSage2 pins
+# 4.45.2; pip cannot satisfy all three, so those two run on 4.57.6 and the
+# acestep package itself is installed with --no-deps at startup in app.py.
+# Its real inference imports are listed here instead.
+# YuE2-Turbo (github.com/NoizAI/YuE2-Turbo): the same yue2-infer pipeline, 0.1.6,
+# with its autoregressive stage on vLLM 0.19.0, pinned to the reviewed commit.
+yue2-infer[fast] @ git+https://github.com/NoizAI/YuE2-Turbo@7c88813bfff9db9127f11c35b9e1b72983ded200
+
+# vLLM needs pydantic >= 2.12 and would pull starlette 1.x. Gradio 5.50 is the newest
+# 5.x that takes that pydantic (<= 2.12.3), and it still needs starlette < 1.
+gradio==5.50.0
+pydantic==2.12.3
+starlette<1.0
+
+# ACE-Step inference dependencies (its training-only ones are deliberately absent)
+diffusers>=0.33.0
+# Must match the torch 2.10.0 the YuE2 wheel pins. Left unpinned, pip takes the
+# newest builds, which are compiled against CUDA 13 while torch 2.10.0 ships
+# CUDA 12 — the extension then fails to load on libcudart.so.13.
+torchaudio==2.10.0
+torchvision==0.25.0
+librosa==0.11.0
+loguru==0.7.3
+tqdm
+spacy==3.8.4
+pypinyin==0.53.0
+py3langid==0.3.0
+hangul-romanize==0.1.0
+num2words==0.5.14
+cutlet
+fugashi[unidic-lite]
+peft
+
+# Vocal separation for the accompaniment and stems endpoints
+demucs==4.1.0
+
+# SheetSage2 transcription and score rendering
+scipy==1.13.1
+mir_eval==0.8.2
+pretty_midi==0.2.10
+mido==1.3.3
+playwright==1.58.0
+setuptools==78.1.1
+
+# Locks YuE2 renders onto a recording's bar lines (sync.py); needs rubberband-cli
+pyrubberband==0.4.0

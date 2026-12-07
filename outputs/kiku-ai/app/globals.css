@@ -1,0 +1,18 @@
+@layer theme, base, components, utilities;
+@import './theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'abcjs/abcjs-audio.css' layer(components);
+@import './base.css' layer(base);
+@import './identity.css' layer(components);
+@import './studio.css' layer(components);
+@import './hub.css' layer(components);
+@import '../components/studio/prompt.css' layer(components);
+
+@source '../components';
+@source '../lib';
+@source './';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* The notation editor keeps its existing reset instead of Tailwind Preflight.
+   Shared tokens generate utilities in JSX and in reusable @apply components. */
