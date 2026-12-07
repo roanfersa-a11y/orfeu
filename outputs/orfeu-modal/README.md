@@ -75,18 +75,8 @@ python -m modal run --env main outputs/orfeu-modal/modal_app.py::prepare
 python outputs/orfeu-modal/benchmark.py --duration 30
 ```
 
-On this Codex Desktop host, the working SDK is in the bundled Python interpreter:
-
-```powershell
-$taskPython = 'C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-$env:PYTHONUTF8 = '1'
-& $taskPython -m modal deploy outputs/orfeu-modal/modal_app.py --env main
-& $taskPython -m modal run --env main outputs/orfeu-modal/modal_app.py::prepare
-& $taskPython outputs/orfeu-modal/benchmark.py --duration 30
-```
-
-The older `modal.exe` on this host is version 1.3.0.post1; prefer the module
-invocation above. Preparation downloads the exact model revisions recorded in
+Use `python -m modal` rather than an older `modal` executable on the PATH. On Windows,
+set `$env:PYTHONUTF8 = '1'` first. Preparation downloads the exact model revisions recorded in
 `model-revisions.json` on a CPU worker, then commits them to the models Volume.
 An initial download is installation work, distinct from a normal cold start.
 

@@ -37,8 +37,10 @@ A extensão grava um trecho de um vídeo, ou do áudio de qualquer aba, e devolv
 | App | Flutter para Android, iPhone, iPad e Mac. Sem servidor próprio | [`orfeu_app`](orfeu_app) |
 | Extensão | Chrome, Manifest V3 | [`outputs/youtube-to-score-extension`](outputs/youtube-to-score-extension) |
 | Motores | Spaces Gradio e os apps Modal | [`outputs/orfeu-engine-space`](outputs/orfeu-engine-space), [`outputs/orfeu-acestep15-space`](outputs/orfeu-acestep15-space), [`outputs/orfeu-art-space`](outputs/orfeu-art-space), [`outputs/orfeu-modal`](outputs/orfeu-modal) |
+| Transcrição | Space SheetSage2 que a extensão chama por padrão | [`outputs/orfeu-transcription-api`](outputs/orfeu-transcription-api) |
+| Spaces avulsos | Versões ZeroGPU separadas de ACE-Step 1 e YuE2, e um player de partitura independente. O web e o app atuais não chamam nenhum deles | [`outputs/orfeu-acestep-space`](outputs/orfeu-acestep-space), [`outputs/orfeu-yue2-space`](outputs/orfeu-yue2-space), [`outputs/sheetsage2-space`](outputs/sheetsage2-space) |
 | No aparelho | Experimento com YuE2 e SheetSage2 em GGUF. Ainda não é o app de cima | [`flutter_app`](flutter_app) |
-| Marca | O K e os ícones | [`branding`](branding) |
+| Marca | A marca e os ícones | [`branding`](branding) |
 
 ```mermaid
 flowchart LR
@@ -108,6 +110,6 @@ A ordem que mais deixa o projeto publicável de verdade:
 
 ## Marca
 
-O K é um receptor curvo, duas fitas de som e um ponto no centro. [`branding/generate.py`](branding/generate.py) desenha o mesmo vetor para o React, o Flutter, a extensão e os ícones.
+A marca do Orfeu é um receptor curvo, duas fitas de som e um ponto no centro. [`branding/generate.py`](branding/generate.py) desenha o mesmo vetor para o React, o Flutter, a extensão e os ícones.
 
 <p align="center"><img src="branding/orfeu-mark.svg" width="72" alt=""> &nbsp; <img src="branding/orfeu-mark-small.svg" width="32" alt=""></p>

@@ -1,7 +1,5 @@
-import os
-import sys, ssl, os
+import ssl, os
 from pathlib import Path
-sys.path.append('C:/Users/USER/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/LocalCache/local-packages/Python311/site-packages')
 from huggingface_hub import HfApi
 trust=Path('work/system-ca.pem').resolve()
 trust.write_text(''.join(ssl.DER_cert_to_PEM_cert(cert) for cert in ssl.create_default_context().get_ca_certs(binary_form=True)))

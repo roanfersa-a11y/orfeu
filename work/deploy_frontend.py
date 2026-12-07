@@ -1,9 +1,7 @@
-import os
 """Publish only the reviewed frontend sources; keep deployment credentials off disk."""
 import sys, ssl, os, secrets
 os.environ['HF_HUB_DISABLE_PROGRESS_BARS']='1'
 from pathlib import Path
-sys.path.append('C:/Users/USER/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/LocalCache/local-packages/Python311/site-packages')
 from huggingface_hub import HfApi
 
 trust=Path('work/system-ca.pem').resolve()

@@ -1,4 +1,4 @@
-const {chromium}=require('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 require(path.resolve('node_modules/@next/env')).loadEnvConfig(process.cwd());
 const origin=process.env.MODAL_VERIFY_ORIGIN||'http://localhost:3000';
