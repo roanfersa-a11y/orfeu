@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../outputs/kiku-ai');
+const root=path.resolve(__dirname,'../outputs/orfeu');
 const ts=require(path.join(root,'node_modules/typescript'));
 const files=new Map(),deleted=[],created=[];
 let handle='cover-test',refreshes=0;
@@ -34,6 +34,6 @@ const library=moduleObject.exports;
  await library.saveSongCover(withCover,cover);assert.equal(await library.loadSong(song.id),null);
  await library.saveSong({...song,id:'legacy'},audio);await library.deleteSong({...song,id:'legacy'});assert.equal(deleted.at(-1).length,2);
  await library.saveSong({...withCover,id:'atomic'},audio,cover);assert.ok(await library.songCover('atomic'));
- handle='second-user';library.refreshAccount();await library.saveSong({...song,id:'second'},audio);assert.equal(created.at(-1),'second-user/kiku-ai-library');assert.equal(refreshes,1);
+ handle='second-user';library.refreshAccount();await library.saveSong({...song,id:'second'},audio);assert.equal(created.at(-1),'second-user/orfeu-library');assert.equal(refreshes,1);
  console.log('PASS: private cover persistence, metadata excludes UI blobs, rename/artwork concurrency, deletion of covers and legacy songs, no resurrection after deletion, account cache isolation.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

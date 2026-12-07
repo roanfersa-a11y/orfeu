@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = kiku_ai_ondevice
+PRODUCT_NAME = orfeu_ondevice
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.roanfersa.kikuOnDevice
+PRODUCT_BUNDLE_IDENTIFIER = com.roanfersa.orfeuOnDevice
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Roan Ferreira. All rights reserved.

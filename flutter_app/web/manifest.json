@@ -1,6 +1,6 @@
 {
-    "name": "Kiku AI On-Device",
-    "short_name": "Kiku AI On-Device",
+    "name": "Orfeu On-Device",
+    "short_name": "Orfeu On-Device",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

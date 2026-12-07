@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const ts=require('../outputs/kiku-ai/node_modules/typescript');
-const root='outputs/kiku-ai/lib/';
+const ts=require('../outputs/orfeu/node_modules/typescript');
+const root='outputs/orfeu/lib/';
 const modules={};
 let ticks=new Set(),requests=0;
 function load(name){

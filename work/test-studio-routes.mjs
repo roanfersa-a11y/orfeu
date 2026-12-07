@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createCipheriv,randomBytes} from 'node:crypto';
 const origin='http://localhost:3000';
-const env=await readFile('outputs/kiku-ai/.env.local','utf8'),key=Buffer.from(env.match(/^SESSION_SECRET=(.+)$/m)[1],'hex');
-function cookie(expires=Date.now()+3600000){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv),data=Buffer.concat([cipher.update(JSON.stringify({token:'hf_validation_only',expires,user:{id:'test',name:'Test'}})),cipher.final()]);return 'kiku-session='+Buffer.concat([iv,cipher.getAuthTag(),data]).toString('base64url');}
+const env=await readFile('outputs/orfeu/.env.local','utf8'),key=Buffer.from(env.match(/^SESSION_SECRET=(.+)$/m)[1],'hex');
+function cookie(expires=Date.now()+3600000){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv),data=Buffer.concat([cipher.update(JSON.stringify({token:'hf_validation_only',expires,user:{id:'test',name:'Test'}})),cipher.final()]);return 'orfeu-session='+Buffer.concat([iv,cipher.getAuthTag(),data]).toString('base64url');}
 const headers={Cookie:cookie(),Origin:origin,'Content-Type':'application/json'};
 for(const route of ['plan','generate','instrumental','cover','accompany']){
  const response=await fetch(origin+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(response.status,401,route);console.log('PASS anonymous rejected:',route);

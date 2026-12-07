@@ -24,8 +24,8 @@ plays in another tab you choose, and turns it into sheet music. This page says w
   files for about 24 hours ([Hugging Face privacy policy](https://huggingface.co/privacy)).
 - **When you are signed in**, that request carries your Hugging Face token, so the transcription
   counts against your own ZeroGPU allowance.
-- **Signing in** goes through Hugging Face's own sign-in page. The Kiku AI Space
-  (the Kiku web address you set in `hf-auth.js`) only passes the answer back to the extension. It does not see or keep
+- **Signing in** goes through Hugging Face's own sign-in page. The Orfeu Space
+  (the Orfeu web address you set in `hf-auth.js`) only passes the answer back to the extension. It does not see or keep
   your token, which the extension gets straight from Hugging Face with PKCE.
 - **Playing along with a video** controls the YouTube tab you already have open (play, pause, seek,
   mute). Nothing is sent to YouTube beyond what the player itself does.
@@ -52,4 +52,4 @@ The Chrome Web Store version has no helper and cannot talk to one.
 ## Contact
 
 Questions or requests: open an issue at
-[github.com/roanfersa-a11y/kiku](https://github.com/roanfersa-a11y/kiku/issues).
+[github.com/roanfersa-a11y/orfeu](https://github.com/roanfersa-a11y/orfeu/issues).

@@ -7,7 +7,7 @@ Everything the Developer Dashboard asks for, for the store build that `python st
 
 **Name:** YouTube to Score
 (The store may treat "YouTube" at the start of a name as suggesting it is made by YouTube. If review
-objects, use `Kiku: Song to Score for YouTube`; only `manifest.json`'s `name` changes.)
+objects, use `Orfeu: Song to Score for YouTube`; only `manifest.json`'s `name` changes.)
 
 **Summary (from the manifest, 132 characters at most):**
 Record part of a YouTube video, or whatever plays in any tab, and turn it into sheet music with letter names using SheetSage2.
@@ -39,7 +39,7 @@ Sign in with Hugging Face so transcriptions run on your own free ZeroGPU quota.
 Recording plays the part in real time, and only the tab you choose is recorded. Transcriptions are
 made by AI and can contain mistakes. Only record music you have the right to use.
 
-Open source: https://github.com/roanfersa-a11y/kiku
+Open source: https://github.com/roanfersa-a11y/orfeu
 
 **Promo video:** a YouTube link to one of the demo videos (the store only takes YouTube links).
 
@@ -78,13 +78,13 @@ Then certify all three statements: data is not sold to third parties, not used o
 purposes unrelated to the single purpose, and not used to determine creditworthiness or for lending.
 
 **Privacy policy URL:**
-https://github.com/roanfersa-a11y/kiku/blob/main/outputs/youtube-to-score-extension/PRIVACY.md
+https://github.com/roanfersa-a11y/orfeu/blob/main/outputs/youtube-to-score-extension/PRIVACY.md
 
 ## Before submitting
 
 1. Register a Chrome Web Store developer account (one-time US$5 fee) and turn on 2-Step
    Verification, which the store requires before publishing.
-2. Upload `kiku-youtube-to-score-store.zip` (from `python store/build.py`, or the
-   `kiku-youtube-to-score-store` workflow artifact).
+2. Upload `orfeu-youtube-to-score-store.zip` (from `python store/build.py`, or the
+   `orfeu-youtube-to-score-store` workflow artifact).
 3. Fill in the listing and privacy tabs from this file, and add the images from `store/images/`.
 4. Upload a demo video to YouTube and paste its link as the promo video.

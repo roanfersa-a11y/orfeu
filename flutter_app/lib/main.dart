@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'studio_web.dart' if (dart.library.io) 'studio_screen.dart';
 
-void main() => runApp(const KikuAiApp());
+void main() => runApp(const OrfeuAiApp());
 
-class KikuAiApp extends StatelessWidget {
-  const KikuAiApp({super.key});
+class OrfeuAiApp extends StatelessWidget {
+  const OrfeuAiApp({super.key});
 
   ThemeData theme(Brightness brightness) => ThemeData(
     useMaterial3: true,
@@ -21,7 +21,7 @@ class KikuAiApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Kiku AI On-Device',
+    title: 'Orfeu On-Device',
     debugShowCheckedModeBanner: false,
     themeMode: ThemeMode.system,
     theme: theme(Brightness.light),

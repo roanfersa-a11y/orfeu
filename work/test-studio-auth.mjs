@@ -4,7 +4,7 @@ import {createCipheriv,randomBytes} from 'node:crypto';
 import {homedir} from 'node:os';
 import path from 'node:path';
 const origin='http://localhost:3000';
-const env=await readFile('outputs/kiku-ai/.env.local','utf8');
+const env=await readFile('outputs/orfeu/.env.local','utf8');
 const key=Buffer.from(env.match(/^SESSION_SECRET=(.+)$/m)[1],'hex');
 const token=(await readFile(path.join(homedir(),'.cache/huggingface/token'),'utf8')).trim();
 function cookie(expires=Date.now()+3600000){

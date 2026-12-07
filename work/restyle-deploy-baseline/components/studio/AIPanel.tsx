@@ -95,14 +95,14 @@ export default function AIPanel({project,selection,create,jobs,download,close,op
  const scoreActive=target?['cover','band','score'].includes(current):create.kind!=='part'&&model==='yue2';
  const caption=target?current==='cover'?mode==='keep'?'Your recorded vocal stays; separation may affect its quality.':mode==='play'?'YuE2 performs the melody on instruments.':'YuE2 creates new vocals and instruments.':current==='band'?'Your recorded vocal with new accompaniment.':current==='score'?'Review the transcription before changing the music.':'A new take appears for you to audition.'
   :create.kind==='part'?'Follow your music with a new '+create.label.toLowerCase()+'.':model==='yue2'?'Plan a score first, or generate a complete take.':'Describe your sound and audition a new take.';
- return <aside className="ai-panel" aria-label="Kiku AI">
+ return <aside className="ai-panel" aria-label="Orfeu">
   {jobs.takes.length>0&&<div className="take-list" aria-label="Takes to review">{jobs.takes.map(t=><TakeCard key={t.id} take={t} stale={jobs.isStale(t.id)} pause={jobs.pause} accept={asNew=>jobs.accept(t.id,asNew)} discard={()=>jobs.discard(t.id)} score={()=>{
    try{openEditor(sheetFromAbc(t.abc!,sig,t.lyrics,[],t.seed),false);}catch(e){setError((e as Error).message);}
   }}/>)}</div>}
   <header className="panel-title"><button className="composer-add" onClick={openLibrary} title="Choose an instrument" aria-label="Choose an instrument"><Plus size={16}/></button>
    <ComposerSelect label="Style" value={preset} options={STYLE_OPTIONS} icon={Palette} grid open={menu==='style'} toggle={()=>setMenu(menu==='style'?null:'style')} close={closeMenu} change={setPreset} disabled={!!target&&['score','stems'].includes(current)}/>
    <ComposerSelect label="AI model" value={task?model:current} options={modelOptions} icon={Sparkles} open={menu==='model'} toggle={()=>setMenu(menu==='model'?null:'model')} close={closeMenu} change={v=>setPicked(v as Model)} disabled={!task}/>
-   <span className="composer-brand"><Sparkles size={12}/> Kiku AI</span><button className="composer-close" onClick={close} aria-label="Hide assistant"><X size={15}/></button>
+   <span className="composer-brand"><Sparkles size={12}/> Orfeu</span><button className="composer-close" onClick={close} aria-label="Hide assistant"><X size={15}/></button>
   </header>
   <form className="ai-body" onSubmit={submit}>
    {target&&<div className="ai-tabs" role="tablist" aria-label="Audio action">{ACTIONS.map(a=>{const Icon=a.icon;return <button key={a.id} type="button" role="tab" aria-selected={current===a.id} className={current===a.id?'chosen':''} disabled={a.id==='extend'&&!canExtend} onClick={()=>setAction(a.id)}><Icon size={13}/>{a.label}</button>;})}</div>}

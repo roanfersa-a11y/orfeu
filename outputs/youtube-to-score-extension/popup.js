@@ -22,7 +22,7 @@ let shown = '';
 // store:strip-start Everything between these markers is the optional yt-dlp helper, which the Chrome Web Store build (store/build.py) leaves out.
 // The yt-dlp helper on this PC (native/), when it is installed: its yt-dlp version,
 // '' when it is not, and undefined until the first probe answers.
-const HOST = 'com.kiku.youtube_to_score';
+const HOST = 'com.orfeu.youtube_to_score';
 let helper;
 let fetching = null;
 // store:strip-end

@@ -13,7 +13,7 @@ const ndjson=data=>JSON.stringify({type:'result',data})+'\n';
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1000}});
-  await context.addCookies([{name:'kiku-session',value:cookie('yue2-verification'),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await context.addCookies([{name:'orfeu-session',value:cookie('yue2-verification'),url:origin,httpOnly:true,sameSite:'Lax'}]);
   const page=await context.newPage(),calls=[],errors=[],requests=[];let downloaded;
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   page.on('response',r=>{if(r.url().includes('/api/modal/file?'))downloaded=r;});
@@ -21,7 +21,7 @@ const ndjson=data=>JSON.stringify({type:'result',data})+'\n';
    const nativeFetch=window.fetch;
    window.fetch=async(...args)=>{
     const response=await nativeFetch(...args);
-    if(response.url.includes('/api/modal/file?'))window.kikuAudioCheck=response.clone().arrayBuffer().then(data=>({
+    if(response.url.includes('/api/modal/file?'))window.orfeuAudioCheck=response.clone().arrayBuffer().then(data=>({
      signature:String.fromCharCode(...new Uint8Array(data,0,4)),bytes:data.byteLength,status:response.status,
     }));
     return response;
@@ -73,11 +73,11 @@ const ndjson=data=>JSON.stringify({type:'result',data})+'\n';
   const download=requests.find(u=>u.includes('/api/modal/file?'));
   if(!download)throw new Error('No authenticated result download');
   if(requests.some(u=>u.includes('/api/auth/token')||/\.hf\.space$|\.modal\.run$/.test(new URL(u).hostname)))throw new Error('Browser called an external engine or requested HF token for generation');
-  const audio=await page.evaluate(()=>window.kikuAudioCheck);
+  const audio=await page.evaluate(()=>window.orfeuAudioCheck);
   if(audio.status!==200||audio.signature!=='fLaC'||audio.bytes<100000)throw new Error('Invalid YuE2 FLAC download');
   fs.writeFileSync(path.join(__dirname,'yue2-app-verification.json'),JSON.stringify({origin,download,owner:'yue2-verification',bytes:audio.bytes,reusedResult:process.argv.includes('--reuse-result'),verifiedAt:new Date().toISOString()},null,2));
   const other=await browser.newContext();
-  await other.addCookies([{name:'kiku-session',value:cookie('other-user'),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await other.addCookies([{name:'orfeu-session',value:cookie('other-user'),url:origin,httpOnly:true,sameSite:'Lax'}]);
   if((await other.request.get(download)).status()!==404)throw new Error('Another user downloaded this YuE2 result');
   if((await context.request.get(download+'x')).status()!==404)throw new Error('Tampered YuE2 ticket accepted');
   const anon=await browser.newContext();

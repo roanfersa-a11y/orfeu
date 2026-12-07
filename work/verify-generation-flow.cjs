@@ -1,5 +1,5 @@
 // Local browser integration test. All Hugging Face requests are fixtures; no GPU jobs or uploads run.
-// Run from outputs/kiku-ai with its dev server on port 3010. Playwright is not an app dependency:
+// Run from outputs/orfeu with its dev server on port 3010. Playwright is not an app dependency:
 // PLAYWRIGHT_MODULE names any installed copy, and CHROME_PATH overrides the browser.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
@@ -38,7 +38,7 @@ function wav(){
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1000},colorScheme:'dark'});
-  await context.addCookies([{name:'kiku-session',value:cookie(),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await context.addCookies([{name:'orfeu-session',value:cookie(),url:origin,httpOnly:true,sameSite:'Lax'}]);
   const page=await context.newPage(),calls=[],unexpected=[],errors=[],sessions=new Map();
   let songGate=deferred(),artGate=deferred(),failArt=false,failSong=false;
   page.on('pageerror',e=>errors.push(e.message));
@@ -120,7 +120,7 @@ function wav(){
   await page.waitForFunction(()=>document.querySelector('.song-row:not(.making) .song-art img')?.naturalWidth===768);
   await page.waitForFunction(()=>!document.querySelector('.song-row:not(.making) .song-art-skeleton'));
   await page.waitForFunction(()=>new Promise(resolve=>{
-   const open=indexedDB.open('kiku-local');open.onsuccess=()=>{
+   const open=indexedDB.open('orfeu-local');open.onsuccess=()=>{
     const db=open.result,read=db.transaction('songs').objectStore('songs').getAll();
     read.onsuccess=()=>{db.close();resolve(read.result.some(r=>r.kind==='unsaved'&&r.item.cover&&r.item.localCover));};
    };

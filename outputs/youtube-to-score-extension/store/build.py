@@ -86,7 +86,7 @@ def main():
         i = args.index('--dir')
         unpacked = args[i + 1]
         del args[i:i + 2]
-    zip_path = args[0] if args else 'kiku-youtube-to-score-store.zip'
+    zip_path = args[0] if args else 'orfeu-youtube-to-score-store.zip'
     out = build()
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel, data in out.items():

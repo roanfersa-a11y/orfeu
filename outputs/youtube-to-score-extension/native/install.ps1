@@ -5,7 +5,7 @@
 param([string]$ExtensionId = 'cjgfablahgnphdahoageioncconbdjjn')
 
 $ErrorActionPreference = 'Stop'
-$name = 'com.kiku.youtube_to_score'
+$name = 'com.orfeu.youtube_to_score'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = (Get-Command python).Source
 $utf8 = New-Object System.Text.UTF8Encoding($false)

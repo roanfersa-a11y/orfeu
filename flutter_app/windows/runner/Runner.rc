@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "Roan Ferreira" "\0"
-            VALUE "FileDescription", "Kiku AI On-Device" "\0"
+            VALUE "FileDescription", "Orfeu On-Device" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "kiku_ai_ondevice" "\0"
+            VALUE "InternalName", "orfeu_ondevice" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 Roan Ferreira. All rights reserved." "\0"
-            VALUE "OriginalFilename", "kiku_ai_ondevice.exe" "\0"
-            VALUE "ProductName", "Kiku AI On-Device" "\0"
+            VALUE "OriginalFilename", "orfeu_ondevice.exe" "\0"
+            VALUE "ProductName", "Orfeu On-Device" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

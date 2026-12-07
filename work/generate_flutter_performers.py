@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 output = root / 'flutter_app/assets/performers'
 output.mkdir(parents=True, exist_ok=True)
 for name in ('saxophone', 'guitar', 'piano', 'drums'):
-    source = Image.open(root / f'outputs/kiku-ai/public/performers/{name}.png').convert('RGBA')
+    source = Image.open(root / f'outputs/orfeu/public/performers/{name}.png').convert('RGBA')
     width, height = source.width // 4, source.height // 4
     poses = []
     for pose in range(16):

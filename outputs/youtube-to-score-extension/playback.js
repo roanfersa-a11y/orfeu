@@ -1,5 +1,5 @@
-// Plays the engraved score on Kiku AI's sampled piano (FluidR3 GM), note
-// for note as written. The scheduler is a port of the Kiku AI web app's
+// Plays the engraved score on Orfeu's sampled piano (FluidR3 GM), note
+// for note as written. The scheduler is a port of the Orfeu web app's
 // lib/score-playback.ts: samples per pitch, queued a second ahead every 100 ms.
 
 const NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];

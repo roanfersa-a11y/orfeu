@@ -208,7 +208,7 @@ class _StudioScreenState extends State<StudioScreen> {
       if (Platform.isIOS) {
         selected =
             await const MethodChannel(
-              'kiku_ai/audio',
+              'orfeu/audio',
             ).invokeMethod<String>('decode', {
               'path': path,
               'output':
@@ -318,7 +318,7 @@ class _StudioScreenState extends State<StudioScreen> {
               padding: const EdgeInsets.all(24),
               children: [
                 Text(
-                  'Kiku AI',
+                  'Orfeu',
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

@@ -1,4 +1,4 @@
-import {Client,handle_file} from '../outputs/kiku-ai/node_modules/@gradio/client/dist/index.js';
+import {Client,handle_file} from '../outputs/orfeu/node_modules/@gradio/client/dist/index.js';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {homedir} from 'node:os';
 import path from 'node:path';

@@ -47,20 +47,20 @@ jobs:
         working-directory: outputs/youtube-to-score-extension
         # The optional yt-dlp helper in native/ stays out of the download, as its
         # README asks; it remains in the repository for people who set it up.
-        run: zip -r -X -q "$GITHUB_WORKSPACE/kiku-youtube-to-score.zip" . -x 'native/*' 'store/*'
+        run: zip -r -X -q "$GITHUB_WORKSPACE/orfeu-youtube-to-score.zip" . -x 'native/*' 'store/*'
       - uses: actions/upload-artifact@v4
         with:
-          name: kiku-youtube-to-score
-          path: kiku-youtube-to-score.zip
+          name: orfeu-youtube-to-score
+          path: orfeu-youtube-to-score.zip
       - name: Package for the Chrome Web Store
         working-directory: outputs/youtube-to-score-extension
         # No yt-dlp helper and no MP3 download: the store does not accept extensions
         # that download copyrighted media. store/build.py checks nothing is left over.
-        run: python3 store/build.py "$GITHUB_WORKSPACE/kiku-youtube-to-score-store.zip"
+        run: python3 store/build.py "$GITHUB_WORKSPACE/orfeu-youtube-to-score-store.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: kiku-youtube-to-score-store
-          path: kiku-youtube-to-score-store.zip
+          name: orfeu-youtube-to-score-store
+          path: orfeu-youtube-to-score-store.zip
       - name: Publish to the extension-latest release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
@@ -68,12 +68,12 @@ jobs:
           tag_name: extension-latest
           name: YouTube to Score (Chrome extension)
           make_latest: false
-          files: kiku-youtube-to-score.zip
+          files: orfeu-youtube-to-score.zip
           body: |
-            The latest build of the Kiku AI **YouTube to Score** Chrome extension.
+            The latest build of the Orfeu **YouTube to Score** Chrome extension.
 
-            1. Download `kiku-youtube-to-score.zip` below and unzip it.
+            1. Download `orfeu-youtube-to-score.zip` below and unzip it.
             2. Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
             3. Pin **YouTube to Score**, open a YouTube video and click it.
 
-            Full instructions: https://github.com/roanfersa-a11y/kiku#youtube-to-score
+            Full instructions: https://github.com/roanfersa-a11y/orfeu#youtube-to-score

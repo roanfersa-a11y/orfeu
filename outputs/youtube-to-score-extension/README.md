@@ -2,12 +2,12 @@
 
 Record a stretch of a YouTube video, or whatever plays in any other tab, as an MP3, then turn it
 into sheet music, with each note's letter name under it, through
-SheetSage2 through the Kiku Transcription API Space.
+SheetSage2 through the Orfeu Transcription API Space.
 
 ## Install
 
-1. Download [`kiku-youtube-to-score.zip`](https://github.com/roanfersa-a11y/kiku/releases/download/extension-latest/kiku-youtube-to-score.zip)
-   from the [`extension-latest` release](https://github.com/roanfersa-a11y/kiku/releases/tag/extension-latest)
+1. Download [`orfeu-youtube-to-score.zip`](https://github.com/roanfersa-a11y/orfeu/releases/download/extension-latest/orfeu-youtube-to-score.zip)
+   from the [`extension-latest` release](https://github.com/roanfersa-a11y/orfeu/releases/tag/extension-latest)
    (rebuilt by GitHub Actions whenever this folder changes on `main`) and unzip it into a folder you
    will keep. Or use this folder from a clone of the repository.
 2. Open `chrome://extensions` and switch on **Developer mode**.
@@ -112,7 +112,7 @@ can be edited on the page. SheetSage2's own PDF, PNG pages, MIDI and ABC are sti
 | `score.js` | Reads SheetSage2's ABC (the native dialect), arranges it and writes MusicXML |
 | `sheet.js` | Engraves MusicXML into pages with Verovio and follows the recording bar by bar |
 | `title.js` | Song title and artist from a YouTube title and channel |
-| `hf-auth.js` | Hugging Face sign-in (OAuth with PKCE through `chrome.identity`); the Kiku AI Space serves its client document and forwards the answer back to the extension |
+| `hf-auth.js` | Hugging Face sign-in (OAuth with PKCE through `chrome.identity`); the Orfeu Space serves its client document and forwards the answer back to the extension |
 | `db.js` | IndexedDB storage for captures and results |
 
 It records what the tab plays (`chrome.tabCapture`) instead of downloading YouTube's streams, so
@@ -140,7 +140,7 @@ a full `https://….hf.space` URL.
   `python store/build.py` packages the extension without the yt-dlp helper (`native/`, the
   `nativeMessaging` permission and the code between `store:strip-start` and `store:strip-end`) and
   without a capture's MP3 download. Recording with tab capture and the score stay. The workflow keeps
-  that ZIP as the `kiku-youtube-to-score-store` artifact. The store name should not suggest it is
+  that ZIP as the `orfeu-youtube-to-score-store` artifact. The store name should not suggest it is
   made by YouTube.
 
 ## Notes
@@ -153,6 +153,6 @@ a full `https://….hf.space` URL.
 - `vendor/verovio/` is [Verovio](https://www.verovio.org) 6.3.0's WebAssembly build, unmodified,
   LGPL-3.0-or-later (`vendor/verovio/COPYING.LESSER`). WebAssembly is why the manifest allows
   `wasm-unsafe-eval` on extension pages.
-- `score.js` reads the native dialect with the rules of Kiku AI's `lib/engrave.ts`; any other
+- `score.js` reads the native dialect with the rules of Orfeu's `lib/engrave.ts`; any other
   ABC falls back to SheetSage2's own pages.
 - Tab audio capture doesn't work in headless Chrome (it records silence), so test in a real window.

@@ -1,6 +1,6 @@
 # Generation latency and song artwork
 
-The web app calls Kiku-Engine on Hugging Face first for YuE2-Turbo audio, with its existing
+The web app calls Orfeu-Engine on Hugging Face first for YuE2-Turbo audio, with its existing
 private GPU fallback when ZeroGPU is unavailable. The source already enables vLLM and keeps
 models resident on the GPU. Guidance defaults to 1; increasing it leaves the fast vLLM path.
 The first request also initializes the model/runtime. These changes do not claim a measured
@@ -70,14 +70,14 @@ Primary references: [ZeroGPU model loading, queues and compilation](https://hugg
 
 ## Deploy and verify
 
-Deploy `outputs/kiku-engine-space` first for the writer changes and `/artwork`, then
-`outputs/kiku-art-space` for 768px rendering, and `outputs/kiku-ai` for the new flow and UI.
+Deploy `outputs/orfeu-engine-space` first for the writer changes and `/artwork`, then
+`outputs/orfeu-art-space` for 768px rendering, and `outputs/orfeu` for the new flow and UI.
 The client can still use an older engine via its title/style fallback, but a coordinated
 deployment enables the full feature. Deployment restarts may interrupt active jobs.
 
-Local checks: `npm run typecheck` and `npm run build` in `outputs/kiku-ai`, plus
-`python outputs/kiku-engine-space/test_writer.py`. With the local dev server on port 3010,
-run `node ../../work/verify-generation-flow.cjs` from `outputs/kiku-ai`, with `PLAYWRIGHT_MODULE`
+Local checks: `npm run typecheck` and `npm run build` in `outputs/orfeu`, plus
+`python outputs/orfeu-engine-space/test_writer.py`. With the local dev server on port 3010,
+run `node ../../work/verify-generation-flow.cjs` from `outputs/orfeu`, with `PLAYWRIGHT_MODULE`
 set to an installed Playwright when it is not on Node's path. The browser test mocks
 all external generation and storage requests; it verifies concurrency, skeleton sizing,
 mobile/reduced-motion behavior, image failure, cancellation and restoration without GPU use.

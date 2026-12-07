@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:async';
-import 'package:kiku_ai_ondevice/imports/youtube_import.dart';
-import 'package:kiku_ai_ondevice/inference/wav.dart';
+import 'package:orfeu_ondevice/imports/youtube_import.dart';
+import 'package:orfeu_ondevice/inference/wav.dart';
 
 // Downloads the supplied public video, converts a 10-second test excerpt,
 // validates PCM data, then deletes the temporary test files. Requires FFmpeg.

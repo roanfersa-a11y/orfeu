@@ -3,7 +3,7 @@ require(path.resolve('node_modules/@next/env')).loadEnvConfig(process.cwd());
 const origin=process.env.MODAL_VERIFY_ORIGIN||'http://localhost:3000';
 const iv=crypto.randomBytes(12),cipher=crypto.createCipheriv('aes-256-gcm',Buffer.from(process.env.SESSION_SECRET,'hex'),iv);
 const encrypted=Buffer.concat([cipher.update(JSON.stringify({token:'hf_local_verification',expires:Date.now()+3600000,user:{id:'cover-verification',name:'Cover verification'}})),cipher.final()]);
-const cookie='kiku-session='+Buffer.concat([iv,cipher.getAuthTag(),encrypted]).toString('base64url');
+const cookie='orfeu-session='+Buffer.concat([iv,cipher.getAuthTag(),encrypted]).toString('base64url');
 (async()=>{
  const url=origin+'/api/modal/cover';
  let response=await fetch(url,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal(response.status,401);

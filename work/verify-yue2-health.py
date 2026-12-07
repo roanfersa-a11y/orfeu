@@ -6,7 +6,7 @@ from pip._vendor import truststore
 truststore.inject_into_ssl()
 
 values = {}
-for line in Path('outputs/kiku-ai/.env.local').read_text(encoding='utf-8').splitlines():
+for line in Path('outputs/orfeu/.env.local').read_text(encoding='utf-8').splitlines():
     if '=' in line and not line.lstrip().startswith('#'):
         key, value = line.split('=', 1)
         values[key] = value.strip().strip('"').strip("'")

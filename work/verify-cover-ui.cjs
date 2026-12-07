@@ -13,14 +13,14 @@ const wav=fs.readFileSync(path.join(__dirname,'modal-app-verification.wav'));
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1050}});
-  await context.addCookies([{name:'kiku-session',value:cookie(),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await context.addCookies([{name:'orfeu-session',value:cookie(),url:origin,httpOnly:true,sameSite:'Lax'}]);
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   // Mock only the user's private HF dataset. The actual artwork API still reaches Modal.
   await page.route('https://huggingface.co/**',async route=>{
    const request=route.request(),url=new URL(request.url());const common={'access-control-allow-origin':origin,'access-control-expose-headers':'content-range,etag,x-error-code'};
    const json=async(body,status=200)=>route.fulfill({status,headers:common,contentType:'application/json',body:JSON.stringify(body)});
    if(request.method()==='OPTIONS')return route.fulfill({status:204,headers:{...common,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,content-type,range,accept'}});
-   if(url.pathname.endsWith('/kiku-ai-library')&&url.pathname.startsWith('/api/datasets/'))return json({});
+   if(url.pathname.endsWith('/orfeu-library')&&url.pathname.startsWith('/api/datasets/'))return json({});
    if(url.pathname.includes('/tree/main/')){
     const folder=url.pathname.split('/tree/main/')[1];return json([...files.entries()].filter(([name])=>name.startsWith(folder+'/')).map(([name,data])=>({path:name,type:'file',size:data.length,oid:'test'})));
    }

@@ -11,7 +11,7 @@ from huggingface_hub import HfApi
 ROOT = Path(__file__).resolve().parents[1]
 api = HfApi(token=os.environ.get("HF_TOKEN"))
 print("Publishing as", api.whoami()["name"], flush=True)
-for name, folder in [("Kiku-Engine", "kiku-engine-space"), ("Kiku-ACE-Step-15", "kiku-acestep15-space"), ("Kiku-AI", "kiku-ai")]:
+for name, folder in [("Orfeu-Engine", "orfeu-engine-space"), ("Orfeu-ACE-Step-15", "orfeu-acestep15-space"), ("Orfeu", "orfeu")]:
     if sys.argv[1:] and name not in sys.argv[1:]:
         continue
     commit = api.upload_folder(repo_id=os.environ["HF_OWNER"].strip() + "/" + name, repo_type="space",

@@ -10,11 +10,11 @@ truststore.inject_into_ssl()
 from huggingface_hub import HfApi
 ROOT = Path(__file__).resolve().parents[1]
 api = HfApi()
-expected = {"Kiku-Engine": "ffe9044f8842d4c1b1cabe0946e5ef3a29f734fa",
-            "Kiku-ACE-Step-15": "6bcab7ed2ae1007d20e9b0a2ec72596c9214737c"}
-files = {"Kiku-AI": ("kiku-ai", ["components/studio/AIPanel.tsx", "components/studio/ComposerSelect.tsx", "components/studio/ScoreEditor.tsx", "components/studio/useJobs.ts", "app/studio.css", "app/api/plan/route.ts"]),
-         "Kiku-Engine": ("kiku-engine-space", ["app.py", "audio_tools.py"]),
-         "Kiku-ACE-Step-15": ("kiku-acestep15-space", ["app.py", "audio_tools.py"])}
+expected = {"Orfeu-Engine": "ffe9044f8842d4c1b1cabe0946e5ef3a29f734fa",
+            "Orfeu-ACE-Step-15": "6bcab7ed2ae1007d20e9b0a2ec72596c9214737c"}
+files = {"Orfeu": ("orfeu", ["components/studio/AIPanel.tsx", "components/studio/ComposerSelect.tsx", "components/studio/ScoreEditor.tsx", "components/studio/useJobs.ts", "app/studio.css", "app/api/plan/route.ts"]),
+         "Orfeu-Engine": ("orfeu-engine-space", ["app.py", "audio_tools.py"]),
+         "Orfeu-ACE-Step-15": ("orfeu-acestep15-space", ["app.py", "audio_tools.py"])}
 for name, (folder, paths) in files.items():
     info = api.space_info(os.environ["HF_OWNER"].strip()+"/"+name)
     assert info.runtime.stage == "RUNNING", (name, info.runtime.stage)
@@ -27,7 +27,7 @@ for name, (folder, paths) in files.items():
         local = (ROOT / "outputs" / folder / path).read_bytes()
         assert remote == local, (name, path, "published source differs")
     print("PASS", name, info.sha, "RUNNING; source matches", flush=True)
-origin=("https://%s-kiku-ai.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
+origin=("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
 with urllib.request.urlopen(origin+"/studio", timeout=30) as response:
     assert response.status == 200
 for route in ["plan", "instrumental", "cover", "accompany"]:
@@ -38,7 +38,7 @@ for route in ["plan", "instrumental", "cover", "accompany"]:
     except urllib.error.HTTPError as exc:
         assert exc.code == 401, (route, exc.code)
         print("PASS anonymous production GPU request rejected:", route, flush=True)
-engine="https://%s-kiku-engine.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-")
+engine="https://%s-orfeu-engine.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-")
 with urllib.request.urlopen(engine+"/config", timeout=30) as response:
     config=json.load(response)
 names={d.get("api_name"):d for d in config["dependencies"]}

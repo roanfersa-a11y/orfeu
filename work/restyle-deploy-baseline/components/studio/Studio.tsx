@@ -158,14 +158,14 @@ export default function Studio({user,signOut}:{user:{name:string};signOut:()=>vo
   setExporting(true);
   try{
    const buffer=await renderMix(latest.current,buffers,{start:0,end:projectEnd(latest.current),rate:48000,gain:master});
-   save(encodeWav(buffer),'kiku-mix.wav');
+   save(encodeWav(buffer),'orfeu-mix.wav');
   }catch{setNotice('The mix could not be rendered.');}
   finally{setExporting(false);}
  },[buffers,master]);
 
  const download=useCallback(async(target:Target)=>{
   const buffer=await renderMix(latest.current,buffers,{start:target.start,end:target.end,clips:target.clips.map(c=>c.id),mixer:target.clips.length>1});
-  save(encodeWav(buffer),'kiku-selection.wav');
+  save(encodeWav(buffer),'orfeu-selection.wav');
  },[buffers]);
 
  const changeTrack=useCallback((id:string,patch:Partial<Track>)=>
@@ -263,7 +263,7 @@ export default function Studio({user,signOut}:{user:{name:string};signOut:()=>vo
   <span className="empty-symbol"><AudioWaveform size={28} strokeWidth={1.5}/></span>
   <span className="empty-eyebrow">A LITTLE IDEA. A WHOLE NEW SOUND.</span>
   <h2>Your next song starts here.</h2>
-  <p>Drop in a recording, lay down a take,<br/>or make something new with Kiku.</p>
+  <p>Drop in a recording, lay down a take,<br/>or make something new with Orfeu.</p>
   <div><button className="run-button" onClick={record}><Mic size={15}/> Record a take</button>
    <button className="tool-button wide" onClick={()=>filePicker.current?.click()}><FolderOpen size={15}/> Import audio</button></div>
   <span className="empty-formats">MP3, WAV, M4A, OGG or FLAC</span>
@@ -274,7 +274,7 @@ export default function Studio({user,signOut}:{user:{name:string};signOut:()=>vo
    onChange={e=>{void importFiles([...(e.target.files||[])]);e.target.value='';}}/>
   <header className="studio-bar">
    <div className="studio-brand">
-    <a href="/studio" className="studio-logo" aria-label="Kiku Studio">KIKU<span className="logo-dot"/></a>
+    <a href="/studio" className="studio-logo" aria-label="Orfeu Studio">ORFEU<span className="logo-dot"/></a>
     <details className="project-menu">
      <summary className="header-pill"><span>{projectName}</span><ChevronDown size={12}/></summary>
      <div className="studio-popover">
@@ -360,14 +360,14 @@ export default function Studio({user,signOut}:{user:{name:string};signOut:()=>vo
     <button className="tool-button" onClick={()=>setZoom(z=>Math.min(240,z*1.25))} title="Zoom in (+)" aria-label="Zoom in"><ZoomIn size={14}/></button>
    </div>
    <button className="tool-button help-button" onClick={()=>setHelpOpen(o=>!o)} aria-expanded={helpOpen} title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><Keyboard size={15}/></button>
-   <button className={'assistant-toggle tool-button'+(aiOpen?' on':'')} onClick={()=>setAiOpen(o=>!o)} aria-expanded={aiOpen}><Sparkles size={14}/><span>Kiku AI</span></button>
+   <button className={'assistant-toggle tool-button'+(aiOpen?' on':'')} onClick={()=>setAiOpen(o=>!o)} aria-expanded={aiOpen}><Sparkles size={14}/><span>Orfeu</span></button>
   </footer>
   {helpOpen&&<div className="shortcuts-popover studio-popover"><header><strong>Make yourself at home</strong><button onClick={()=>setHelpOpen(false)} aria-label="Close shortcuts"><X size={14}/></button></header>
    { [['Play / pause','Space'],['Select tool','V'],['Range tool','R'],['Split clips','S'],['Mute selected clips','M'],['Loop selection','L'],['Undo','Ctrl / ⌘ Z'],['Duplicate clips','Ctrl / ⌘ D']].map(([label,key])=><div className="shortcut" key={label}><span>{label}</span><kbd>{key}</kbd></div>)}
   </div>}
   {notice&&<p className="studio-notice" role="status">{notice}</p>}
   {expired&&<div className="studio-notice expired" role="alert">Your sign-in expired. Your project is still here.
-   <button onClick={()=>{window.open('/auth/login?popup=1','kiku-sign-in','width=520,height=730');setExpired(false);}}>Sign in again</button></div>}
+   <button onClick={()=>{window.open('/auth/login?popup=1','orfeu-sign-in','width=520,height=730');setExpired(false);}}>Sign in again</button></div>}
  </div>;
 }
 

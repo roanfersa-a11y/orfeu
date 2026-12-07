@@ -1,16 +1,16 @@
 from pathlib import Path
 import re, shutil, urllib.request
 src=Path('outputs/sheetsage2-space')
-dst=Path('outputs/kiku-transcription-api');dst.mkdir(exist_ok=True)
+dst=Path('outputs/orfeu-transcription-api');dst.mkdir(exist_ok=True)
 for name in ['requirements.txt','packages.txt']:
     shutil.copyfile(src/name,dst/name)
 code=(src/'app.py').read_text(encoding='utf-8')
 code=code.replace('from score_player import score_player, DEMO','from fastapi import FastAPI\nimport uvicorn')
-code=code.replace('A private, queued audio-to-score interface for SheetSage2.','The dedicated ZeroGPU transcription API for Kiku AI.')
+code=code.replace('A private, queued audio-to-score interface for SheetSage2.','The dedicated ZeroGPU transcription API for Orfeu.')
 code=code.replace(', score_player("")','').replace(', score_player(abc)','')
 code=code[:code.index('with gr.Blocks(')]
-code+='''with gr.Blocks(title="Kiku Transcription API", delete_cache=(3600, 86400)) as demo:
-    gr.Markdown("# Kiku Transcription API\\nThe ZeroGPU transcription engine for Kiku AI. "
+code+='''with gr.Blocks(title="Orfeu Transcription API", delete_cache=(3600, 86400)) as demo:
+    gr.Markdown("# Orfeu Transcription API\\nThe ZeroGPU transcription engine for Orfeu. "
                 "Use the API below to turn audio into editable ABC, MIDI, PDF and piano audio.")
     audio = gr.Audio(type="filepath", label="Audio", sources=["upload"])
     start = gr.Number(value=0, label="Start (seconds)", minimum=0)
@@ -36,15 +36,15 @@ app = FastAPI()
 def oauth_metadata():
     owner = os.environ.get("HF_OWNER", "").strip()
     slug = owner.lower().replace("_", "-").replace(".", "-")
-    api = os.environ.get("KIKU_API_ORIGIN", "").rstrip("/") or (
+    api = os.environ.get("ORFEU_API_ORIGIN", "").rstrip("/") or (
         f"https://{slug}-score-studio-api.hf.space" if slug else "")
-    app = os.environ.get("KIKU_APP_ORIGIN", "").rstrip("/")
+    app = os.environ.get("ORFEU_APP_ORIGIN", "").rstrip("/")
     redirects = ["http://localhost/auth/callback", "http://127.0.0.1/auth/callback"]
     if app:
         redirects.append(app + "/auth/callback")
     return {
         "client_id": f"{api}/.well-known/oauth-cimd" if api else "",
-        "client_name": "Kiku AI",
+        "client_name": "Orfeu",
         "client_uri": f"https://huggingface.co/spaces/{owner}/Score-Studio-API" if owner else "",
         "redirect_uris": redirects,
         "token_endpoint_auth_method": "none",
@@ -64,7 +64,7 @@ if __name__ == "__main__":
 '''
 (dst/'app.py').write_text(code,encoding='utf-8')
 (dst/'README.md').write_text('''---
-title: Kiku Transcription API
+title: Orfeu Transcription API
 emoji: 🎼
 colorFrom: yellow
 colorTo: red
@@ -81,9 +81,9 @@ tags:
   - music-transcription
 ---
 
-# Kiku Transcription API
+# Orfeu Transcription API
 
-A separate ZeroGPU engine for Kiku AI
+A separate ZeroGPU engine for Orfeu
 
 `/transcribe` accepts audio, start seconds, duration seconds (5–600), melody-only and piano-preview flags.
 Returns status, score images, PDF, piano WAV, downloads (ABC, MIDI, ZIP) and editable ABC notation.
@@ -92,10 +92,10 @@ Call with the signed-in user's Hugging Face token to use that user's ZeroGPU all
 
 The model produces a lead sheet of melody and chord symbols; review AI notation before performing.
 SheetSage2 weights are licensed CC BY-NC 4.0 (non-commercial).
-The OAuth metadata endpoint supports Kiku AI and its local development callback using PKCE;
+The OAuth metadata endpoint supports Orfeu and its local development callback using PKCE;
 it requests only the user's public profile, without repository access.
 ''',encoding='utf-8')
-fonts=Path('outputs/kiku-ai/public/fonts');fonts.mkdir(exist_ok=True)
+fonts=Path('outputs/orfeu/public/fonts');fonts.mkdir(exist_ok=True)
 for source,name in [('work/font-supreme-400.css','supreme-regular'),('work/font-bespoke-stencil-700.css','bespoke-stencil-bold')]:
     url='https:'+re.search(r"url\('([^']+\.woff2)'",Path(source).read_text())[1]
     (fonts/(name+'.woff2')).write_bytes(urllib.request.urlopen(url).read())

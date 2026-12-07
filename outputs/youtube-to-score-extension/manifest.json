@@ -3,7 +3,7 @@
   "name": "YouTube to Score",
   "version": "1.6.0",
   "description": "Record part of a YouTube video, or whatever plays in any tab, and turn it into sheet music with letter names using SheetSage2.",
-  "homepage_url": "https://github.com/roanfersa-a11y/kiku#youtube-to-score",
+  "homepage_url": "https://github.com/roanfersa-a11y/orfeu#youtube-to-score",
   "minimum_chrome_version": "116",
   "action": {
     "default_title": "YouTube to Score",

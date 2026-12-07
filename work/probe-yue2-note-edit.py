@@ -5,7 +5,7 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "outputs" / "kiku-engine-space"
+ENGINE = ROOT / "outputs" / "orfeu-engine-space"
 sys.path.insert(0, str(ENGINE))
 import scores
 
@@ -32,7 +32,7 @@ destination.mkdir(parents=True, exist_ok=True)
 (destination / "edited-score.abc").write_text(native, encoding="utf-8")
 report = {
     "scope": "Native score edit and round-trip only; no generated-audio claim",
-    "source": "Kiku engine fixture score.abc",
+    "source": "Orfeu engine fixture score.abc",
     "original_note": [str(onset), pitch, str(duration)],
     "edited_note": [str(changed[0]), changed[1], str(changed[2])],
     "checks": checks,

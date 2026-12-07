@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kiku_ai_ondevice/main.dart';
+import 'package:orfeu_ondevice/main.dart';
 
 void main() {
   testWidgets('Home follows the device theme and fits a small screen', (
@@ -12,8 +12,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    await tester.pumpWidget(const KikuAiApp());
-    expect(find.text('Kiku AI'), findsOneWidget);
+    await tester.pumpWidget(const OrfeuAiApp());
+    expect(find.text('Orfeu'), findsOneWidget);
     expect(find.text('Create music'), findsOneWidget);
     expect(find.text('Transcribe'), findsOneWidget);
     expect(

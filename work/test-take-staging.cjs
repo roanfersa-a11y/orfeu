@@ -1,7 +1,7 @@
 // Exercise the real job controller with delayed engine responses and queued project edits.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const ts=require('../outputs/kiku-ai/node_modules/typescript');
-const modelCode=ts.transpileModule(fs.readFileSync('outputs/kiku-ai/lib/studio/model.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const ts=require('../outputs/orfeu/node_modules/typescript');
+const modelCode=ts.transpileModule(fs.readFileSync('outputs/orfeu/lib/studio/model.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const modelModule={exports:{}};new Function('exports','module',modelCode)(modelModule.exports,modelModule);const model=modelModule.exports;
 class Buffer{constructor(){this.duration=8;this.length=80;this.sampleRate=10;this.numberOfChannels=1;this.data=new Float32Array(80);}getChannelData(){return this.data;}copyToChannel(d){this.data.set(d);}}
 const input=new Buffer(),output=new Buffer(),store=new Map([['original-buffer',input]]);
@@ -15,7 +15,7 @@ class SignedOut extends Error{}
 const audio={encodeWav:()=>new Blob(['audio']),renderMix:async()=>input,sliceBuffer:b=>b,spliceBuffer:(a,b,c)=>c,resample:async b=>b};
 const engine={SignedOut,wavFile:()=>new File(['test'],'test.wav'),callEngine:()=>new Promise(resolve=>engineResolve=resolve),fetchResult:async()=>new ArrayBuffer(1)};
 const modules={'react':react,'@/lib/studio/model':model,'@/lib/studio/audio':audio,'@/lib/studio/engine':engine,'@/lib/studio/models':{modelLabel:()=> 'ACE-Step 1.5'},'@/lib/studio/score':require('./score-tests-build/studio/score.js')};
-const code=ts.transpileModule(fs.readFileSync('outputs/kiku-ai/components/studio/useJobs.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const code=ts.transpileModule(fs.readFileSync('outputs/orfeu/components/studio/useJobs.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const moduleUnderTest={exports:{}};
 vm.runInNewContext(code,{exports:moduleUnderTest.exports,module:moduleUnderTest,require:n=>{assert(modules[n],n);return modules[n];},
  Blob,File,FormData,URL,AbortController,AudioBuffer:Buffer,crypto,queueMicrotask,console});

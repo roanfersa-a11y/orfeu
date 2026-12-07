@@ -1,4 +1,4 @@
-# Kiku AI On-Device
+# Orfeu On-Device
 
 Flutter UI with local YuE2 GGUF music generation and SheetSage2 GGUF transcription bindings. Uses audio.cpp in a worker isolate; no hosted inference service or Hugging Face login is used by this app.
 

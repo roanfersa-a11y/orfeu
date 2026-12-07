@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-const origin=process.env.KIKU_APP_ORIGIN;
-if(!origin)throw new Error('Set KIKU_APP_ORIGIN to your Kiku web address.');
+const origin=process.env.ORFEU_APP_ORIGIN;
+if(!origin)throw new Error('Set ORFEU_APP_ORIGIN to your Orfeu web address.');
 const checks=[['/',200],['/api/auth',200],['/preview/transcribe',404],['/fonts/supreme-regular.woff2',200],['/fonts/bespoke-stencil-bold.woff2',200]];
 await Promise.all(checks.map(async([route,status])=>{
  const response=await fetch(origin+route,{signal:AbortSignal.timeout(30000)});

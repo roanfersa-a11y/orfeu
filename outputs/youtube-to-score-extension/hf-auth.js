@@ -1,6 +1,6 @@
 // Sign in with Hugging Face, so transcriptions run on the user's own ZeroGPU quota.
 //
-// The OAuth client is a Client ID Metadata Document on the Kiku AI Space. Hugging
+// The OAuth client is a Client ID Metadata Document on the Orfeu Space. Hugging
 // Face only returns to the addresses that document lists, and every unpacked copy
 // of this extension has its own ID, so Hugging Face returns to the Space's
 // /auth/extension, which forwards to this extension's chromiumapp.org address
@@ -32,7 +32,7 @@ async function challenge(verifier) {
  * user is signed in there and already allowed the extension).
  */
 export async function signIn({interactive = true} = {}) {
-  if (!APP) throw new Error('Set APP in hf-auth.js to the address of your Kiku web app.');
+  if (!APP) throw new Error('Set APP in hf-auth.js to the address of your Orfeu web app.');
   const verifier = random(32);
   const state = `${chrome.runtime.id}.${random(16)}`;
   const url = new URL('https://huggingface.co/oauth/authorize');

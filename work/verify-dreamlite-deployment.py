@@ -11,7 +11,7 @@ from pip._vendor import truststore
 truststore.inject_into_ssl()
 from huggingface_hub import HfApi
 api=HfApi()
-repo=os.environ["HF_OWNER"].strip() + "/Kiku-AI"
+repo=os.environ["HF_OWNER"].strip() + "/Orfeu"
 info=api.space_info(repo)
 print(json.dumps({'revision':info.sha,'stage':str(info.runtime.stage)}),flush=True)
 if info.runtime.stage!='RUNNING':sys.exit(2)
@@ -19,14 +19,14 @@ for path in ['app/api/modal/cover/route.ts','lib/song-covers.ts','lib/library.ts
  'components/songs/useSongs.ts','components/songs/SongArt.tsx','components/songs/SongList.tsx',
  'components/shell/Player.tsx','app/hub.css','app/api/modal/jobs/route.ts','lib/modal-engine.ts']:
  with urllib.request.urlopen(f'https://huggingface.co/spaces/{repo}/raw/{info.sha}/{path}',timeout=60) as response:
-  assert response.read()==(ROOT/'outputs'/'kiku-ai'/path).read_bytes(),path
+  assert response.read()==(ROOT/'outputs'/'orfeu'/path).read_bytes(),path
 variables=api.get_space_variables(repo)
-assert variables['MODAL_COVER_ORIGIN'].value=='https://konkanillm--kiku-dreamlite-artwork-web.modal.run'
-origin=("https://%s-kiku-ai.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
+assert variables['MODAL_COVER_ORIGIN'].value=='https://konkanillm--orfeu-dreamlite-artwork-web.modal.run'
+origin=("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
 for path in ['/generate','/library']:
  with urllib.request.urlopen(origin+path,timeout=60) as response:assert response.status==200
 request=urllib.request.Request(origin+'/api/modal/cover',data=b'{}',headers={'Origin':origin,'Content-Type':'application/json'})
-for target in [request,'https://konkanillm--kiku-dreamlite-artwork-web.modal.run/health']:
+for target in [request,'https://konkanillm--orfeu-dreamlite-artwork-web.modal.run/health']:
  try:
   urllib.request.urlopen(target,timeout=60);raise AssertionError('Anonymous access allowed')
  except urllib.error.HTTPError as error:assert error.code==401

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const s=require('./score-tests-build/studio/score.js');
 const out=path.join(__dirname,'score-editor-proof');fs.mkdirSync(out,{recursive:true});
-const sourceDir=path.join(__dirname,'../outputs/kiku-engine-space/fixtures');
+const sourceDir=path.join(__dirname,'../outputs/orfeu-engine-space/fixtures');
 const events=score=>score.notes.map(n=>[n.voice,n.start/score.grid,n.duration/score.grid,n.pitch]).sort();
 const chords=score=>score.chords.map(c=>[c.start/score.grid,c.name]);
 for(const file of fs.readdirSync(sourceDir).filter(f=>f.endsWith('.abc'))){

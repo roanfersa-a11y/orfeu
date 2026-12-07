@@ -10,7 +10,7 @@ from gradio_client import Client
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "work/live-yue2-studio"
 DEST.mkdir(exist_ok=True)
-client = Client(os.environ["HF_OWNER"].strip() + "/Kiku-Engine", token=get_token(), verbose=False, download_files=str(DEST))
+client = Client(os.environ["HF_OWNER"].strip() + "/Orfeu-Engine", token=get_token(), verbose=False, download_files=str(DEST))
 config = client.config
 names = {d.get("api_name") for d in config["dependencies"]}
 assert "plan_score" in names and "score_instrumental" in names

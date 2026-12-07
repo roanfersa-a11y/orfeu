@@ -17,5 +17,5 @@ def recent(name):
     return name + '\n' + safe[-13000:]
 
 with ThreadPoolExecutor(max_workers=3) as pool:
-    for output in pool.map(recent, sys.argv[1:] or ['Kiku-AI', 'Kiku-Engine']):
+    for output in pool.map(recent, sys.argv[1:] or ['Orfeu', 'Orfeu-Engine']):
         print(output, flush=True)

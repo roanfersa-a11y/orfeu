@@ -13,7 +13,7 @@ function cookie(owner){
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1000}});
-  await context.addCookies([{name:'kiku-session',value:cookie('modal-verification'),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await context.addCookies([{name:'orfeu-session',value:cookie('modal-verification'),url:origin,httpOnly:true,sameSite:'Lax'}]);
   const page=await context.newPage(),requests=[],errors=[];
   page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/studio',{waitUntil:'networkidle'});
@@ -38,7 +38,7 @@ function cookie(owner){
   fs.writeFileSync(path.join(__dirname,'modal-app-verification.wav'),audio);
   fs.writeFileSync(path.join(__dirname,'modal-app-verification.json'),JSON.stringify({origin,download:downloadURL,owner:'modal-verification',bytes:audio.length,verifiedAt:new Date().toISOString()},null,2));
   const other=await browser.newContext();
-  await other.addCookies([{name:'kiku-session',value:cookie('other-user'),url:origin,httpOnly:true,sameSite:'Lax'}]);
+  await other.addCookies([{name:'orfeu-session',value:cookie('other-user'),url:origin,httpOnly:true,sameSite:'Lax'}]);
   if((await other.request.get(downloadURL)).status()!==404)throw new Error('Other user could download result');
   if((await context.request.get(downloadURL+'x')).status()!==404)throw new Error('Tampered ticket accepted');
   const anon=await browser.newContext();

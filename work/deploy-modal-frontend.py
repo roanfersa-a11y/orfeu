@@ -1,4 +1,4 @@
-"""Publish Kiku's Modal routing and waveform; preserve existing auth and GPU settings."""
+"""Publish Orfeu's Modal routing and waveform; preserve existing auth and GPU settings."""
 import os
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from pip._vendor import truststore
 truststore.inject_into_ssl()
 from huggingface_hub import HfApi
 
-FRONTEND = ROOT / 'outputs' / 'kiku-ai'
+FRONTEND = ROOT / 'outputs' / 'orfeu'
 
 def settings():
     values = {}
@@ -25,7 +25,7 @@ def settings():
 def main():
     values = settings()
     api = HfApi(token=os.environ.get('HF_TOKEN'))
-    repo = os.environ["HF_OWNER"].strip() + "/Kiku-AI"
+    repo = os.environ["HF_OWNER"].strip() + "/Orfeu"
     api.space_info(repo)
     for key in ('MODAL_PROXY_KEY', 'MODAL_PROXY_SECRET'):
         api.add_space_secret(repo, key, values[key])
@@ -39,7 +39,7 @@ def main():
         commit_message='Generate private DreamLite song covers on Modal and save artwork to user libraries',
     )
     print('Published frontend commit:', commit.oid, flush=True)
-    print(("https://%s-kiku-ai.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-")), flush=True)
+    print(("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-")), flush=True)
 
 if __name__ == '__main__':
     main()

@@ -3,7 +3,7 @@
 // with beat-grouped rhythms, beams, ties, accidentals and chord symbols.
 
 // ---- reading the native dialect -------------------------------------------
-// A port of parseNative in the Kiku AI web app (outputs/kiku-ai/lib/engrave.ts),
+// A port of parseNative in the Orfeu web app (outputs/orfeu/lib/engrave.ts),
 // which follows the engine's abc_tools.py. It rejects anything else.
 
 const TOKEN = /"([^"\n]*)"|\[K:([^\]\n]+)\]|(\^\^|__|\^|_|=)?([A-Ga-gz])([,']*)(\d*)(-?)/y;

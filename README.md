@@ -1,10 +1,10 @@
-<p align="center"><img src="branding/kiku-mark.png" width="96" alt="Kiku"></p>
+<p align="center"><img src="branding/orfeu-mark.png" width="96" alt="Orfeu"></p>
 
-<h1 align="center">Kiku</h1>
+<h1 align="center">Orfeu</h1>
 
 <p align="center">Um estúdio para escrever uma canção a partir de uma frase, reorganizar uma gravação sua e transformar áudio em partitura.</p>
 
-Kiku junta quatro motores abertos numa mesma biblioteca, no navegador, no celular e numa extensão do Chrome.
+Orfeu junta quatro motores abertos numa mesma biblioteca, no navegador, no celular e numa extensão do Chrome.
 
 | Motor | Papel | Licença do peso |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Os pesos não vêm neste repositório. Cada um continua com a licença de quem o
 
 **Score.** SheetSage2 escreve uma lead sheet. Dá para ouvir com as notas acendendo, editar e baixar ABC, MIDI, MusicXML ou PDF.
 
-**Library.** Canções, projetos e partituras ficam num dataset privado da conta Hugging Face de quem está logado (`<usuário>/kiku-ai-library`). O que foi feito no celular abre no navegador.
+**Library.** Canções, projetos e partituras ficam num dataset privado da conta Hugging Face de quem está logado (`<usuário>/orfeu-library`). O que foi feito no celular abre no navegador.
 
 ### YouTube to Score
 
@@ -33,10 +33,10 @@ A extensão grava um trecho de um vídeo, ou do áudio de qualquer aba, e devolv
 
 | | O que é | Pasta |
 | --- | --- | --- |
-| Web | Next.js 16, React 19, Tailwind 4. É o servidor que fala com as GPUs | [`outputs/kiku-ai`](outputs/kiku-ai) |
-| App | Flutter para Android, iPhone, iPad e Mac. Sem servidor próprio | [`kiku_app`](kiku_app) |
+| Web | Next.js 16, React 19, Tailwind 4. É o servidor que fala com as GPUs | [`outputs/orfeu`](outputs/orfeu) |
+| App | Flutter para Android, iPhone, iPad e Mac. Sem servidor próprio | [`orfeu_app`](orfeu_app) |
 | Extensão | Chrome, Manifest V3 | [`outputs/youtube-to-score-extension`](outputs/youtube-to-score-extension) |
-| Motores | Spaces Gradio e os apps Modal | [`outputs/kiku-engine-space`](outputs/kiku-engine-space), [`outputs/kiku-acestep15-space`](outputs/kiku-acestep15-space), [`outputs/kiku-art-space`](outputs/kiku-art-space), [`outputs/kiku-modal`](outputs/kiku-modal) |
+| Motores | Spaces Gradio e os apps Modal | [`outputs/orfeu-engine-space`](outputs/orfeu-engine-space), [`outputs/orfeu-acestep15-space`](outputs/orfeu-acestep15-space), [`outputs/orfeu-art-space`](outputs/orfeu-art-space), [`outputs/orfeu-modal`](outputs/orfeu-modal) |
 | No aparelho | Experimento com YuE2 e SheetSage2 em GGUF. Ainda não é o app de cima | [`flutter_app`](flutter_app) |
 | Marca | O K e os ícones | [`branding`](branding) |
 
@@ -59,27 +59,27 @@ flowchart LR
   app --> hub
 ```
 
-ACE-Step 1.5 e YuE2-Turbo só rodam nas GPUs Modal, por rotas autenticadas do servidor. Partitura, stems, letras, capa e os rewrites do ACE-Step 1 que fogem da janela de 3 a 90 segundos usam a cota ZeroGPU de quem está logado. Contas próprias (Google, Apple ou link por e-mail) existem no código e só ligam quando um projeto Supabase é configurado. O passo a passo está em [`outputs/kiku-ai/docs/kiku-accounts.md`](outputs/kiku-ai/docs/kiku-accounts.md).
+ACE-Step 1.5 e YuE2-Turbo só rodam nas GPUs Modal, por rotas autenticadas do servidor. Partitura, stems, letras, capa e os rewrites do ACE-Step 1 que fogem da janela de 3 a 90 segundos usam a cota ZeroGPU de quem está logado. Contas próprias (Google, Apple ou link por e-mail) existem no código e só ligam quando um projeto Supabase é configurado. O passo a passo está em [`outputs/orfeu/docs/orfeu-accounts.md`](outputs/orfeu/docs/orfeu-accounts.md).
 
 ## Subir na sua conta
 
 Este repositório não aponta para um demo público. Os endereços ficam na configuração.
 
-1. **Web.** Node.js 24 e FFmpeg no PATH. Em `outputs/kiku-ai`: `npm ci`, copie `env.example` para `.env.local`, troque `seu-usuario` e `seu-workspace`, gere um `SESSION_SECRET` e rode `npm run dev`. Abre em http://localhost:3000. O estúdio sem login, só para olhar a interface, fica em http://localhost:3000/preview/studio.
-2. **Spaces.** `HF_OWNER` é o seu usuário do Hugging Face. `work/deploy_kiku_spaces.py` sobe Engine, ACE-Step 1.5 e Art. `work/deploy_kiku_app.py` sobe o servidor. Os dois leem `HF_TOKEN`.
-3. **Modal.** Um workspace seu, com os apps `kiku-acestep15` e `kiku-yue2` descritos em [`outputs/kiku-modal/README.md`](outputs/kiku-modal/README.md). `MODAL_PROXY_KEY` e `MODAL_PROXY_SECRET` ficam só no servidor.
+1. **Web.** Node.js 24 e FFmpeg no PATH. Em `outputs/orfeu`: `npm ci`, copie `env.example` para `.env.local`, troque `seu-usuario` e `seu-workspace`, gere um `SESSION_SECRET` e rode `npm run dev`. Abre em http://localhost:3000. O estúdio sem login, só para olhar a interface, fica em http://localhost:3000/preview/studio.
+2. **Spaces.** `HF_OWNER` é o seu usuário do Hugging Face. `work/deploy_orfeu_spaces.py` sobe Engine, ACE-Step 1.5 e Art. `work/deploy_orfeu_app.py` sobe o servidor. Os dois leem `HF_TOKEN`.
+3. **Modal.** Um workspace seu, com os apps `orfeu-acestep15` e `orfeu-yue2` descritos em [`outputs/orfeu-modal/README.md`](outputs/orfeu-modal/README.md). `MODAL_PROXY_KEY` e `MODAL_PROXY_SECRET` ficam só no servidor.
 4. **App.** Flutter 3.44.7. Os endereços entram em Ajustes ou na compilação:
 
 ```sh
-cd kiku_app
+cd orfeu_app
 flutter pub get
 flutter run \
-  --dart-define=KIKU_APP_ORIGIN=https://seu-usuario-kiku-ai.hf.space \
-  --dart-define=KIKU_ENGINE_ORIGIN=https://seu-usuario-kiku-engine.hf.space \
-  --dart-define=KIKU_ART_ORIGIN=https://seu-usuario-kiku-art.hf.space
+  --dart-define=ORFEU_APP_ORIGIN=https://seu-usuario-orfeu.hf.space \
+  --dart-define=ORFEU_ENGINE_ORIGIN=https://seu-usuario-orfeu-engine.hf.space \
+  --dart-define=ORFEU_ART_ORIGIN=https://seu-usuario-orfeu-art.hf.space
 ```
 
-O identificador do app é `com.roanfersa.kiku`. Android de teste sai pelo workflow [Kiku AI app](https://github.com/roanfersa-a11y/kiku/actions/workflows/kiku-app.yml). iPhone e Mac ainda pedem assinatura sua.
+O identificador do app é `com.roanfersa.orfeu`. Android de teste sai pelo workflow [Orfeu app](https://github.com/roanfersa-a11y/orfeu/actions/workflows/orfeu-app.yml). iPhone e Mac ainda pedem assinatura sua.
 
 5. **Extensão.** Carregue `outputs/youtube-to-score-extension` em `chrome://extensions` (modo desenvolvedor). Antes de transcrever, preencha `DEFAULT_SPACE` em `sheetsage.js` e `APP` em `hf-auth.js` com o seu Space e o endereço do web. O workflow da extensão publica o ZIP na release `extension-latest` quando roda em `main`.
 
@@ -87,8 +87,8 @@ O identificador do app é `com.roanfersa.kiku`. Android de teste sai pelo workfl
 
 | Parte | Comando |
 | --- | --- |
-| Web | `npm run typecheck` em `outputs/kiku-ai` |
-| App | `flutter analyze` e `flutter test` em `kiku_app` |
+| Web | `npm run typecheck` em `outputs/orfeu` |
+| App | `flutter analyze` e `flutter test` em `orfeu_app` |
 | Experimento no aparelho | `flutter analyze` e `flutter test` em `flutter_app` |
 
 ## O que este repositório ainda não é
@@ -110,4 +110,4 @@ A ordem que mais deixa o projeto publicável de verdade:
 
 O K é um receptor curvo, duas fitas de som e um ponto no centro. [`branding/generate.py`](branding/generate.py) desenha o mesmo vetor para o React, o Flutter, a extensão e os ícones.
 
-<p align="center"><img src="branding/kiku-mark.svg" width="72" alt=""> &nbsp; <img src="branding/kiku-mark-small.svg" width="32" alt=""></p>
+<p align="center"><img src="branding/orfeu-mark.svg" width="72" alt=""> &nbsp; <img src="branding/orfeu-mark-small.svg" width="32" alt=""></p>

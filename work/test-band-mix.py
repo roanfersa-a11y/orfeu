@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
-for folder in ["kiku-engine-space", "kiku-acestep15-space"]:
+for folder in ["orfeu-engine-space", "orfeu-acestep15-space"]:
     tree = ast.parse((ROOT / "outputs" / folder / "audio_tools.py").read_text())
     node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "mix")
     saved = []

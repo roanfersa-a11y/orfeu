@@ -12,7 +12,7 @@ truststore.inject_into_ssl()
 from huggingface_hub import HfApi
 
 api = HfApi()
-repo = os.environ["HF_OWNER"].strip() + "/Kiku-AI"
+repo = os.environ["HF_OWNER"].strip() + "/Orfeu"
 info = api.space_info(repo)
 print(json.dumps({'repo': repo, 'revision': info.sha, 'stage': str(info.runtime.stage)}), flush=True)
 if info.runtime.stage != 'RUNNING':
@@ -21,11 +21,11 @@ for path in ['components/songs/Generate.tsx', 'components/songs/useSongs.ts', 'l
              'lib/studio/engine.ts', 'lib/modal-engine.ts', 'lib/auth.ts',
              'app/api/modal/jobs/route.ts', 'app/api/modal/file/route.ts']:
     with urllib.request.urlopen(f'https://huggingface.co/spaces/{repo}/raw/{info.sha}/{path}', timeout=60) as response:
-        assert response.read() == (ROOT / 'outputs' / 'kiku-ai' / path).read_bytes(), path
+        assert response.read() == (ROOT / 'outputs' / 'orfeu' / path).read_bytes(), path
 variables = api.get_space_variables(repo)
-assert variables['MODAL_YUE2_ORIGIN'].value == 'https://konkanillm--kiku-yue2-engine-web.modal.run'
-assert variables['MODAL_ENGINE_ORIGIN'].value == 'https://konkanillm--kiku-acestep15-engine-web.modal.run'
-origin = ("https://%s-kiku-ai.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
+assert variables['MODAL_YUE2_ORIGIN'].value == 'https://konkanillm--orfeu-yue2-engine-web.modal.run'
+assert variables['MODAL_ENGINE_ORIGIN'].value == 'https://konkanillm--orfeu-acestep15-engine-web.modal.run'
+origin = ("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
 with urllib.request.urlopen(origin+'/generate', timeout=60) as response:
     assert response.status == 200
 for job in ['song', 'instrumental', 'sample']:
@@ -36,8 +36,8 @@ for job in ['song', 'instrumental', 'sample']:
     except urllib.error.HTTPError as exc:
         assert exc.code == 401
 for url in [origin+'/api/modal/file?ticket=invalid',
-            'https://konkanillm--kiku-yue2-engine-web.modal.run/health',
-            'https://konkanillm--kiku-acestep15-engine-web.modal.run/health']:
+            'https://konkanillm--orfeu-yue2-engine-web.modal.run/health',
+            'https://konkanillm--orfeu-acestep15-engine-web.modal.run/health']:
     try:
         urllib.request.urlopen(url, timeout=60)
         raise AssertionError('Unauthenticated private endpoint accessible')

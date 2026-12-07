@@ -6,7 +6,7 @@ function seal(value){
  const encrypted=Buffer.concat([cipher.update(JSON.stringify(value)),cipher.final()]);
  return Buffer.concat([iv,cipher.getAuthTag(),encrypted]).toString('base64url');
 }
-function cookie(owner){return 'kiku-session='+seal({token:'hf_local_verification',expires:Date.now()+3600000,user:{id:owner,name:'Access verification'}});}
+function cookie(owner){return 'orfeu-session='+seal({token:'hf_local_verification',expires:Date.now()+3600000,user:{id:owner,name:'Access verification'}});}
 function unseal(value){
  const bytes=Buffer.from(value,'base64url'),decipher=crypto.createDecipheriv('aes-256-gcm',Buffer.from(process.env.SESSION_SECRET,'hex'),bytes.subarray(0,12));
  decipher.setAuthTag(bytes.subarray(12,28));
