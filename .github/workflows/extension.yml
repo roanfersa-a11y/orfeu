@@ -76,4 +76,4 @@ jobs:
             2. Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
             3. Pin **YouTube to Score**, open a YouTube video and click it.
 
-            Full instructions: https://github.com/roanfersa-a11y/orfeu#youtube-to-score
+            Full instructions: https://roanfersa-a11y.github.io/orfeu-partitura/
