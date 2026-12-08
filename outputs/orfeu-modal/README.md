@@ -39,7 +39,7 @@ python -m modal run --env main outputs/orfeu-modal/yue2_app.py::prepare
 python -m modal deploy --env main outputs/orfeu-modal/yue2_app.py
 ```
 
-Private endpoint: `https://konkanillm--orfeu-yue2-engine-web.modal.run`.
+Private endpoint: the value of `MODAL_YUE2_ORIGIN`. It stays empty until that variable is set.
 Model-bound encrypted download tickets ensure YuE2 results are fetched from
 the YuE2 worker and only for the signed-in user who generated them.
 Both workers serve committed `/results` originals directly, avoiding Gradio's
@@ -82,9 +82,8 @@ An initial download is installation work, distinct from a normal cold start.
 
 ## API and authentication
 
-The deployment's private web URL is
-`https://konkanillm--orfeu-acestep15-engine-web.modal.run`.
-Its dashboard is https://modal.com/apps/konkanillm/main/deployed/orfeu-acestep15.
+The deployment's private web URL is the value of `MODAL_ENGINE_ORIGIN`.
+The Modal app name is `orfeu-acestep15`.
 It serves the existing
 Gradio endpoints, including `/song`, `/instrumental`, `/remix`, `/repaint`,
 `/extend`, `/part`, `/accompany`, `/enhance`, and `/sample`. `/health` reports

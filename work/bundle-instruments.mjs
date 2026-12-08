@@ -1,7 +1,7 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
-const root=path.resolve('outputs/orfeu/public/soundfonts');
-const source=await readFile('outputs/orfeu/lib/instruments.ts','utf8');
+const root=path.resolve('apps/web/public/soundfonts');
+const source=await readFile('apps/web/lib/instruments.ts','utf8');
 const names=[...source.matchAll(/sample:'([a-z0-9_]+)'/g)].map(match=>match[1]);
 for(const name of names){
  if(name==='acoustic_grand_piano')continue;

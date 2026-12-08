@@ -1,5 +1,6 @@
 """Verify the private Gradio API with a temporary Modal proxy token."""
 import argparse
+import os
 import json
 import shutil
 import sys
@@ -18,10 +19,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "work" / "hf-deploy-deps"))
 from gradio_client import Client
 
-URL = "https://konkanillm--orfeu-acestep15-engine-web.modal.run"
+URL = os.environ.get('MODAL_ENGINE_ORIGIN', '').strip().rstrip('/')
 
 
 def main():
+    if not URL.startswith('https://'):
+        sys.exit('Defina MODAL_ENGINE_ORIGIN.')
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", default="modal-web")
     parser.add_argument("--check-planner", action="store_true")

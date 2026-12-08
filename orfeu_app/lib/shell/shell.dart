@@ -1,23 +1,24 @@
 import 'package:flutter/material.dart';
 
-import '../home/home_screen.dart';
-import '../library/library_screen.dart';
-import '../score/score_screen.dart';
+import '../peca/oficina_screen.dart';
+import '../peca/pecas_screen.dart';
 import '../services.dart';
-import '../songs/generate_screen.dart';
-import '../studio/studio_screen.dart';
 import '../ui/logo.dart';
 import '../ui/theme.dart';
-import 'player.dart';
 import 'settings_sheet.dart';
 
-/// The app's five places, as in the web app's navigation.
+/// A navegação abre a lista de peças e a oficina. Os outros valores ficam
+/// para as telas que ainda chamam [ShellScope].
 enum Place {
+  pecas('Peças', Icons.queue_music_outlined, Icons.queue_music_rounded),
+  oficina('Oficina', Icons.piano_outlined, Icons.piano_rounded),
   home('Home', Icons.home_outlined, Icons.home_rounded),
   generate('Generate', Icons.graphic_eq_outlined, Icons.graphic_eq_rounded),
   studio('Studio', Icons.tune_outlined, Icons.tune_rounded),
   score('Score', Icons.library_music_outlined, Icons.library_music_rounded),
   library('Library', Icons.collections_bookmark_outlined, Icons.collections_bookmark_rounded);
+
+  static const abertos = [pecas, oficina];
 
   const Place(this.label, this.icon, this.selected);
   final String label;
@@ -40,14 +41,15 @@ class Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
-  Place _place = Place.home;
+  Place _place = Place.pecas;
   late final _entrance = AnimationController(vsync: this, duration: const Duration(milliseconds: 240), value: 1);
   late final _opacity = Tween(begin: .88, end: 1.0).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_entrance);
   late final _offset = Tween(begin: const Offset(0, .012), end: Offset.zero).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_entrance);
 
   void _go(Place place) {
-    if (_place == place) return;
-    setState(() => _place = place);
+    final next = Place.abertos.contains(place) ? place : Place.oficina;
+    if (_place == next) return;
+    setState(() => _place = next);
     if (MediaQuery.disableAnimationsOf(context)) {
       _entrance.value = 1;
     } else {
@@ -75,20 +77,19 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final services = Orfeu.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 840;
+    final index = Place.abertos.indexOf(_place);
     final pages = IndexedStack(
-      index: _place.index,
+      index: index < 0 ? 0 : index,
       children: [
-        for (final (index, page) in const [HomeScreen(), GenerateScreen(), StudioScreen(), ScoreScreen(), LibraryScreen()].indexed)
+        for (final (i, page) in const [PecasScreen(), OficinaScreen()].indexed)
           TickerMode(
-            enabled: _place.index == index,
+            enabled: index == i,
             child: RepaintBoundary(child: page),
           ),
       ],
     );
-    // The studio and score keep their own full-screen layouts, as on the web.
-    final player = _place == Place.studio || _place == Place.score ? const SizedBox.shrink() : MiniPlayer(player: services.player);
+    final player = const SizedBox.shrink();
     final body = Column(
       children: [
         Expanded(
@@ -108,8 +109,8 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
               body: Row(
                 children: [
                   NavigationRail(
-                    selectedIndex: _place.index,
-                    onDestinationSelected: (i) => _go(Place.values[i]),
+                    selectedIndex: index < 0 ? 0 : index,
+                    onDestinationSelected: (i) => _go(Place.abertos[i]),
                     labelType: NavigationRailLabelType.all,
                     leading: const Padding(padding: EdgeInsets.fromLTRB(0, 12, 0, 18), child: OrfeuMark(size: 36)),
                     trailing: Expanded(
@@ -122,7 +123,7 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
                       ),
                     ),
                     destinations: [
-                      for (final p in Place.values)
+                      for (final p in Place.abertos)
                         NavigationRailDestination(icon: Icon(p.icon), selectedIcon: Icon(p.selected), label: Text(p.label)),
                     ],
                   ),
@@ -134,10 +135,10 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
           : Scaffold(
               body: body,
               bottomNavigationBar: NavigationBar(
-                selectedIndex: _place.index,
-                onDestinationSelected: (i) => _go(Place.values[i]),
+                selectedIndex: index < 0 ? 0 : index,
+                onDestinationSelected: (i) => _go(Place.abertos[i]),
                 destinations: [
-                  for (final p in Place.values) NavigationDestination(icon: Icon(p.icon), selectedIcon: Icon(p.selected, color: accent), label: p.label),
+                  for (final p in Place.abertos) NavigationDestination(icon: Icon(p.icon), selectedIcon: Icon(p.selected, color: accent), label: p.label),
                 ],
               ),
             ),

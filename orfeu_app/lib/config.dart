@@ -21,8 +21,8 @@ class Defaults {
   /// a private dataset in your own account (the same as the web app).
   static const scopes = 'openid profile read-repos write-repos manage-repos';
 
-  /// The private dataset in each user's account that holds their library.
-  static const library = 'orfeu-library';
+  /// The private dataset in each user's account that holds their pieces.
+  static const library = 'orfeu-pecas';
 }
 
 class Settings extends ChangeNotifier {

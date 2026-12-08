@@ -41,7 +41,7 @@ REPO = "%s/%s" % (OWNER, NAME)
 # The app serves its own OAuth client document at ORIGIN/oauth/client, listing
 # ORIGIN/auth/callback and the Flutter app's orfeu://oauth/callback.
 ORIGIN = ("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
-FOLDER = Path(__file__).resolve().parent.parent / "outputs" / "orfeu"
+FOLDER = Path(__file__).resolve().parent.parent / "apps" / "web"
 
 VARIABLES = {
     "APP_ORIGIN": ORIGIN,

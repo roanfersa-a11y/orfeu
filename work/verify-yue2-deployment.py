@@ -21,13 +21,17 @@ for path in ['components/songs/Generate.tsx', 'components/songs/useSongs.ts', 'l
              'lib/studio/engine.ts', 'lib/modal-engine.ts', 'lib/auth.ts',
              'app/api/modal/jobs/route.ts', 'app/api/modal/file/route.ts']:
     with urllib.request.urlopen(f'https://huggingface.co/spaces/{repo}/raw/{info.sha}/{path}', timeout=60) as response:
-        assert response.read() == (ROOT / 'outputs' / 'orfeu' / path).read_bytes(), path
+        assert response.read() == (ROOT / 'apps' / 'web' / path).read_bytes(), path
 variables = api.get_space_variables(repo)
-assert variables['MODAL_YUE2_ORIGIN'].value == 'https://konkanillm--orfeu-yue2-engine-web.modal.run'
-assert variables['MODAL_ENGINE_ORIGIN'].value == 'https://konkanillm--orfeu-acestep15-engine-web.modal.run'
+def https(key):
+    value = variables[key].value.strip().rstrip('/')
+    assert value.startswith('https://'), key
+    return value
+yue, engine = https('MODAL_YUE2_ORIGIN'), https('MODAL_ENGINE_ORIGIN')
 origin = ("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
-with urllib.request.urlopen(origin+'/generate', timeout=60) as response:
-    assert response.status == 200
+for page in ['/', '/peca/demo']:
+    with urllib.request.urlopen(origin+page, timeout=60) as response:
+        assert response.status == 200
 for job in ['song', 'instrumental', 'sample']:
     request = urllib.request.Request(origin+'/api/modal/jobs?job='+job, data=b'{}', headers={'Origin':origin,'Content-Type':'application/json'})
     try:
@@ -35,12 +39,10 @@ for job in ['song', 'instrumental', 'sample']:
         raise AssertionError('Anonymous generation allowed')
     except urllib.error.HTTPError as exc:
         assert exc.code == 401
-for url in [origin+'/api/modal/file?ticket=invalid',
-            'https://konkanillm--orfeu-yue2-engine-web.modal.run/health',
-            'https://konkanillm--orfeu-acestep15-engine-web.modal.run/health']:
+for url in [origin+'/api/modal/file?ticket=invalid', yue+'/health', engine+'/health']:
     try:
         urllib.request.urlopen(url, timeout=60)
         raise AssertionError('Unauthenticated private endpoint accessible')
     except urllib.error.HTTPError as exc:
         assert exc.code == 401
-print('PASS: frontend RUNNING, final sources match, both Modal origins configured, Generate accessible, private GPU and result APIs reject anonymous requests.', flush=True)
+print('PASS: frontend RUNNING, sources match, both Modal origins configured, the workshop is reachable, private GPU and result APIs reject anonymous requests.', flush=True)

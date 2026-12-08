@@ -2,12 +2,10 @@
 
 <h1 align="center">Orfeu for Android, iPhone and Mac</h1>
 
-<p align="center">Write songs from a sentence, reshape your own recordings in a multitrack studio,
-and turn any recording into sheet music, on your phone.</p>
+<p align="center">A mesma peça no celular e no Mac: partitura, tomadas e mixagem.</p>
 
-This is the Flutter version of the Orfeu web app.
-It has the same five sections, uses the same engines and saves to the same library in your Hugging Face
-account, so a song made on the phone opens in the browser and the other way round.
+O app abre a peça que a web grava. Dá para ler a partitura, ouvir uma tomada, gravar uma tomada nova
+e pedir gerar, transcrever ou separar. A biblioteca fica no dataset `<você>/orfeu-pecas`.
 
 - [What it does](#what-it-does)
 - [Try it](#try-it)
@@ -24,13 +22,10 @@ account, so a song made on the phone opens in the browser and the other way roun
 
 ## What it does
 
-| Section | What you can do |
+| Lugar | O que dá para fazer |
 | --- | --- |
-| **Home** | Type an idea and tap **Create** to start the song in Generate. Shortcuts to the other sections and your recent songs. |
-| **Generate** | **Simple**: a one-line idea, and ACE-Step's planner writes the style and lyrics. **Custom**: your own style and lyrics, with section tags and **Enhance**. Choose ACE-Step 1.5 or YuE2, instrumental or not, and the length. Each song shows its place in the queue and its progress, gets DreamLite cover art, and can be renamed, shared, opened in the studio or deleted. |
-| **Studio** | A small multitrack editor. Import or record audio, set mute, solo, volume and pan per track, split clips, undo and redo, and export the mix as WAV. Select a clip, or long-press and drag across one, then choose **Restyle**, **Rewrite**, **Extend**, **Cover** (YuE2), **Stems** (Demucs) or **Lyrics**. With nothing selected, choose **Add instrument** (drums, bass, keys, guitar, strings, synth or full band), **Instrumental** or **Song**. Results arrive as takes under their source, and you can switch each take on or off. |
-| **Score** | Choose or record a recording (5 seconds to 10 minutes) and SheetSage2 writes a lead sheet. It is engraved with abcjs and the web app's own layout code. The current bar follows the recording as it plays; tap a bar to jump there. Share the PDF, MIDI, MusicXML, ABC or every file. |
-| **Library** | Your songs, studio projects and scores, kept in the private dataset `<you>/orfeu-library` that the web app uses. |
+| **Peças** | A lista. Sem a origem do web configurada, abre a peça de exemplo. |
+| **Oficina** | A partitura, as tomadas e a mixagem. Ouvir uma tomada, gravar outra, e pedir gerar, transcrever ou separar. A fila responde pela web; se a origem estiver vazia, a oficina diz isso. |
 
 The bottom player, light and dark themes, the Supreme and Bespoke Stencil fonts, the orange
 dot-matrix musicians and the Orfeu mark all match the web app.
@@ -124,7 +119,7 @@ flowchart LR
   web["Orfeu Space<br>(Next.js server)"]
   modal["Private Modal GPUs<br>ACE-Step 1.5 · YuE2 · DreamLite"]
   engine["Orfeu-Engine Space<br>(Gradio, ZeroGPU)<br>SheetSage2 · Demucs · lyrics · ACE-Step 1"]
-  hub["Hugging Face Hub<br>your orfeu-library dataset"]
+  hub["Hugging Face Hub<br>your orfeu-pecas dataset"]
   app -- "bearer token" --> web --> modal
   app -- "bearer token" --> engine
   app -- "bearer token" --> hub
@@ -143,7 +138,7 @@ the app stops it on the GPU too.
 
 ## Your library
 
-The first save creates a private dataset, `<your username>/orfeu-library`, in your own
+The first save creates a private dataset, `<your username>/orfeu-pecas`, in your own
 account. It is laid out exactly like the web app's:
 
 ```
@@ -194,7 +189,7 @@ flutter test
 - **Icons and the logo**: the launcher icons and `lib/ui/logo_mark.g.dart` come from
   [`branding/generate.py`](../branding/generate.py).
 - **Shared formats**: the app mirrors parts of the web app, and the two must stay in step:
-  `lib/studio/project.dart` and `outputs/orfeu/lib/studio/model.ts` (the project JSON);
+  `lib/studio/project.dart` and `apps/web/lib/studio/model.ts` (the project JSON);
   `lib/api/engine.dart` and `lib/jobs.ts` (job names, models and limits); `lib/api/library.dart`
   and `lib/library.ts` (the library layout).
 - **CI**: [`.github/workflows/orfeu-app.yml`](../.github/workflows/orfeu-app.yml) runs on every

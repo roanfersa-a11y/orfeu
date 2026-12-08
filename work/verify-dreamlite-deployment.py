@@ -19,14 +19,15 @@ for path in ['app/api/modal/cover/route.ts','lib/song-covers.ts','lib/library.ts
  'components/songs/useSongs.ts','components/songs/SongArt.tsx','components/songs/SongList.tsx',
  'components/shell/Player.tsx','app/hub.css','app/api/modal/jobs/route.ts','lib/modal-engine.ts']:
  with urllib.request.urlopen(f'https://huggingface.co/spaces/{repo}/raw/{info.sha}/{path}',timeout=60) as response:
-  assert response.read()==(ROOT/'outputs'/'orfeu'/path).read_bytes(),path
+  assert response.read()==(ROOT/'apps'/'web'/path).read_bytes(),path
 variables=api.get_space_variables(repo)
-assert variables['MODAL_COVER_ORIGIN'].value=='https://konkanillm--orfeu-dreamlite-artwork-web.modal.run'
+cover=variables['MODAL_COVER_ORIGIN'].value.strip().rstrip('/')
+assert cover.startswith('https://')
 origin=("https://%s-orfeu.hf.space" % os.environ["HF_OWNER"].strip().lower().replace("_", "-").replace(".", "-"))
-for path in ['/generate','/library']:
+for path in ['/','/peca/demo']:
  with urllib.request.urlopen(origin+path,timeout=60) as response:assert response.status==200
 request=urllib.request.Request(origin+'/api/modal/cover',data=b'{}',headers={'Origin':origin,'Content-Type':'application/json'})
-for target in [request,'https://konkanillm--orfeu-dreamlite-artwork-web.modal.run/health']:
+for target in [request, cover+'/health']:
  try:
   urllib.request.urlopen(target,timeout=60);raise AssertionError('Anonymous access allowed')
  except urllib.error.HTTPError as error:assert error.code==401

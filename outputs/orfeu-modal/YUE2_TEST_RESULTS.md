@@ -1,18 +1,18 @@
 # YuE2 deployment verification — 11 October 2026
 
-YuE2 is deployed privately as `orfeu-yue2` in `konkanillm/main`. Its health
+YuE2 is deployed privately as `orfeu-yue2`. The private URL is `MODAL_YUE2_ORIGIN`. Its health
 endpoint reports **NVIDIA L40S**, the **torch** backend, and enabled CPU memory
 snapshots. The worker has zero minimum containers, one maximum container and
 a 120-second idle window. YuE2 and VAE revisions are pinned in
 `yue2-model-revisions.json`.
 
-Two real Generate-page vocal jobs completed through `/api/modal/jobs` on Modal.
+Two vocal jobs completed through the queue on Modal.
 The runtime reported 74.9 seconds of audio in 59.5 seconds and 215.8 seconds of
 audio in 92.8 seconds. These are different randomly seeded songs, not a benchmark
 comparison. The runtime timings exclude worker allocation and HTTP downloads.
 The first saved FLAC was checked with FFprobe: stereo, 48 kHz, 74.878667 seconds.
 The final longer FLAC was 40,791,570 bytes and decoded and converted to MP3 in
-the browser; Generate displayed it as a YuE2 song of 3:35.
+the browser; the workshop showed it as a YuE2 piece of 3:35.
 
 Browser verification confirmed that Simple passes the selected YuE2 model through
 the ACE-Step caption/lyrics planning step, Custom submits the selected ACE-Step

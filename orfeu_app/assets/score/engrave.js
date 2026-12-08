@@ -1,4 +1,4 @@
-// Generated from outputs/orfeu/lib/engrave.ts by orfeu_app/tool/score_assets.sh; edit the TypeScript, not this file.
+// Generated from apps/web/lib/engrave.ts by orfeu_app/tool/score_assets.sh; edit the TypeScript, not this file.
 (function(){var exports={};
 "use strict";
 /**

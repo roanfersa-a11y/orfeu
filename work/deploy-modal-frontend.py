@@ -8,7 +8,7 @@ from pip._vendor import truststore
 truststore.inject_into_ssl()
 from huggingface_hub import HfApi
 
-FRONTEND = ROOT / 'outputs' / 'orfeu'
+FRONTEND = ROOT / 'apps' / 'web'
 
 def settings():
     values = {}

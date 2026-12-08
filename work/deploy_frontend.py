@@ -25,7 +25,7 @@ else:
 allowed=['app/**','components/**','lib/**','public/**','scripts/**','types/**',
          'Dockerfile','.dockerignore','.gitignore','README.md','package.json','package-lock.json',
          'next.config.ts','next-env.d.ts','tsconfig.json','env.example']
-commit=api.upload_folder(repo_id=repo,repo_type='space',folder_path='outputs/orfeu',
+commit=api.upload_folder(repo_id=repo,repo_type='space',folder_path='apps/web',
     allow_patterns=allowed,ignore_patterns=['**/__pycache__/**','**/*.pyc','.env*'],
     delete_patterns=['public/soundfonts/**'],
     commit_message=sys.argv[1] if len(sys.argv)>1 else 'Deploy Orfeu')

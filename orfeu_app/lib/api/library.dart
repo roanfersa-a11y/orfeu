@@ -166,7 +166,7 @@ class SavedProject {
 const _limit = 60;
 
 /// Each user's library: a private dataset in their own Hugging Face account,
-/// `<username>/orfeu-library`, the same one the web app writes, laid out the
+/// `<username>/orfeu-pecas`, the same dataset the web app writes, laid out the
 /// same way so songs, projects and scores move freely between web and phone.
 class Library {
   Library(this.auth);
@@ -231,7 +231,7 @@ class Library {
 
   /// Saves a library file to the cache for playback and returns it.
   Future<File> _cached(String path, Uint8List bytes) async {
-    final dir = Directory(p.join((await getTemporaryDirectory()).path, 'orfeu-library'));
+    final dir = Directory(p.join((await getTemporaryDirectory()).path, 'orfeu-pecas'));
     await dir.create(recursive: true);
     final file = File(p.join(dir.path, path.replaceAll('/', '_')));
     await file.writeAsBytes(bytes, flush: true);

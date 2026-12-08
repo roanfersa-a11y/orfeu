@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "peca.json",
+  "title": "Peça",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versao", "id", "titulo", "partitura", "tomadas", "mix"],
+  "properties": {
+    "versao": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "titulo": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "criadaEm": { "type": "string" },
+    "partitura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "andamento", "compassos"],
+      "properties": {
+        "formula": { "type": "string" },
+        "andamento": { "type": "number", "exclusiveMinimum": 0 },
+        "compassos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["indice", "acorde", "melodia"],
+            "properties": {
+              "indice": { "type": "integer", "minimum": 1 },
+              "tonalidade": { "type": "string" },
+              "acorde": { "type": "string" },
+              "melodia": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["grau", "duracao"],
+                  "properties": {
+                    "grau": { "type": "string" },
+                    "duracao": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tomadas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "origem", "titulo", "inicioCompasso", "fimCompasso", "ganhoDb"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "origem": { "enum": ["geracao", "gravacao", "importacao", "stem"] },
+          "titulo": { "type": "string" },
+          "inicioCompasso": { "type": "integer", "minimum": 1 },
+          "fimCompasso": { "type": "integer", "minimum": 1 },
+          "ganhoDb": { "type": "number" },
+          "mudo": { "type": "boolean" },
+          "audio": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordem"],
+      "properties": {
+        "ordem": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

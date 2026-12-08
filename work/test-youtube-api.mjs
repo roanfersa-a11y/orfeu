@@ -1,4 +1,4 @@
-import {Client} from '../outputs/orfeu/node_modules/@gradio/client/dist/index.js';
+import {Client} from '../apps/web/node_modules/@gradio/client/dist/index.js';
 import {readFile} from 'node:fs/promises';
 import {homedir} from 'node:os';
 import path from 'node:path';

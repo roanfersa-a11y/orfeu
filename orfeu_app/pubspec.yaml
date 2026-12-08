@@ -1,5 +1,5 @@
 name: orfeu
-description: "Orfeu for phones and Macs: write songs, reshape recordings and turn music into sheet music."
+description: "Orfeu no celular e no Mac: a mesma peça, com a partitura, as tomadas e a mixagem."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -36,6 +36,7 @@ flutter:
     - assets/orfeu-mark.png
     - assets/performers/
     - assets/score/
+    - assets/peca-demo.json
   fonts:
     - family: Supreme
       fonts:

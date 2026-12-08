@@ -95,7 +95,7 @@ SheetSage2 weights are licensed CC BY-NC 4.0 (non-commercial).
 The OAuth metadata endpoint supports Orfeu and its local development callback using PKCE;
 it requests only the user's public profile, without repository access.
 ''',encoding='utf-8')
-fonts=Path('outputs/orfeu/public/fonts');fonts.mkdir(exist_ok=True)
+fonts=Path('apps/web/public/fonts');fonts.mkdir(exist_ok=True)
 for source,name in [('work/font-supreme-400.css','supreme-regular'),('work/font-bespoke-stencil-700.css','bespoke-stencil-bold')]:
     url='https:'+re.search(r"url\('([^']+\.woff2)'",Path(source).read_text())[1]
     (fonts/(name+'.woff2')).write_bytes(urllib.request.urlopen(url).read())

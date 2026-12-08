@@ -1,0 +1,65 @@
+{
+  "versao": 1,
+  "id": "demo",
+  "titulo": "Manhã na oficina",
+  "criadaEm": "2026-12-07T12:00:00.000Z",
+  "partitura": {
+    "formula": "4/4",
+    "andamento": 92,
+    "compassos": [
+      {
+        "indice": 1,
+        "tonalidade": "Dó",
+        "acorde": "C",
+        "melodia": [
+          { "grau": "C4", "duracao": "seminima" },
+          { "grau": "E4", "duracao": "seminima" },
+          { "grau": "G4", "duracao": "minima" }
+        ]
+      },
+      {
+        "indice": 2,
+        "tonalidade": "Dó",
+        "acorde": "Am",
+        "melodia": [
+          { "grau": "A4", "duracao": "seminima" },
+          { "grau": "G4", "duracao": "seminima" },
+          { "grau": "E4", "duracao": "minima" }
+        ]
+      },
+      {
+        "indice": 3,
+        "tonalidade": "Dó",
+        "acorde": "F",
+        "melodia": [
+          { "grau": "F4", "duracao": "minima" },
+          { "grau": "G4", "duracao": "seminima" },
+          { "grau": "A4", "duracao": "seminima" }
+        ]
+      },
+      {
+        "indice": 4,
+        "tonalidade": "Dó",
+        "acorde": "G",
+        "melodia": [
+          { "grau": "B4", "duracao": "seminima" },
+          { "grau": "G4", "duracao": "seminima" },
+          { "grau": "C5", "duracao": "minima" }
+        ]
+      }
+    ]
+  },
+  "tomadas": [
+    {
+      "id": "tomada-demo",
+      "origem": "importacao",
+      "titulo": "Piano de exemplo",
+      "inicioCompasso": 1,
+      "fimCompasso": 4,
+      "ganhoDb": 0,
+      "mudo": false,
+      "audio": null
+    }
+  ],
+  "mix": { "ordem": ["tomada-demo"] }
+}

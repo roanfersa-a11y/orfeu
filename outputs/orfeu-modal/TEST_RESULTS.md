@@ -1,10 +1,9 @@
 # Modal deployment trial — 11 October 2026
 
-ACE-Step 1.5 is deployed as `orfeu-acestep15` in the `konkanillm` workspace's
-`main` environment. Deployment ID: `ap-1HGYBEATc574wNCSoacecb`.
+ACE-Step 1.5 is deployed as `orfeu-acestep15`.
+The private URL is the value of `MODAL_ENGINE_ORIGIN`.
 
-- [Modal dashboard](https://modal.com/apps/konkanillm/main/deployed/orfeu-acestep15)
-- Private API: `https://konkanillm--orfeu-acestep15-engine-web.modal.run`
+- Private API: `MODAL_ENGINE_ORIGIN`
 - GPU: NVIDIA L40S, one worker maximum, no always-running worker, 120-second idle window.
 - Turbo and Base share their VAE and text encoder; the 1.7B planner uses PyTorch.
 - Source is Orfeu's existing vendored ACE-Step runtime and adapter. Weight revisions
