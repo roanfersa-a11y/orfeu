@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Play,Pause,Square,SkipBack,Repeat,Circle,MousePointer2,TextCursor,Undo2,Redo2,ZoomIn,ZoomOut,
  SlidersHorizontal,Magnet,Scissors,LogOut,Mic,FolderOpen,FileMusic,AudioWaveform,ChevronDown,
- Download,Library,Sparkles,X,Volume2,Headphones,Maximize2,Keyboard,Cloud,CloudOff,CloudUpload,Check,FileAudio} from 'lucide-react';
+ Download,Library,Sparkles,X,Volume2,Headphones,Maximize2,Keyboard,Cloud,CloudOff,CloudUpload,Check,FileAudio,LogIn} from 'lucide-react';
 import Arrangement,{type Spot,type Tool} from './Arrangement';
 import Mixer,{meterHeight} from './Mixer';
 import Logo from '@/components/Logo';
@@ -14,6 +14,7 @@ import {type InputTap,type LiveTake,MAX_IMPORT,Player,encodeWav,isAudioFile,mayH
 import {toMp3} from '@/lib/mp3';
 import {NeedsStorage,allowSaving,loadProject,loadSong,newId,projectAudio,saveProject,songAudio} from '@/lib/library';
 import {type Draft,forgetDraft,loadDraft,pruneDrafts,saveDraft,unsavedDraft} from '@/lib/studio/drafts';
+import {startSignIn} from '@/lib/sign-in';
 
 type History={past:Project[];present:Project;future:Project[]};
 const DEPTH=100;
@@ -43,7 +44,12 @@ type Saving='idle'|'saving'|'saved'|'error'|'needs';
 /** Files being dragged over the studio: how many, whether any could be audio, and where in the timeline they are aimed. */
 type Drop={files:number;audio:boolean;spot:Spot|null};
 
-export default function Studio({user,signOut,open={}}:{user:{name:string;storage?:boolean};signOut:()=>void;open?:{project?:string;song?:string;draft?:string}}){
+/**
+ * `guest` is the demo for visitors without an account: editing, recording and
+ * exporting work as usual in this browser, while the AI and saving to a library
+ * ask them to sign in instead of reaching the server.
+ */
+export default function Studio({user,signOut,open={},guest=false}:{user:{name:string;storage?:boolean};signOut:()=>void;open?:{project?:string;song?:string;draft?:string};guest?:boolean}){
  const player=useMemo(()=>new Player(),[]);
  const buffers=useRef(new Map<string,AudioBuffer>()).current;
  const history=useHistory(EMPTY);
@@ -76,7 +82,7 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
  const [recovery,setRecovery]=useState<Draft|null>(null);
 
  const position=useCallback(()=>player.position(),[player]);
- const jobs=useJobs({player,buffers,project:()=>latest.current,playhead:position,commit,signedOut:()=>setExpired(true),pause:()=>{player.stop();setPlaying(false);}});
+ const jobs=useJobs({player,buffers,project:()=>latest.current,playhead:position,commit,signedOut:()=>setExpired(true),pause:()=>{player.stop();setPlaying(false);},guest});
 
  useEffect(()=>()=>{
   // Leaving mid-take lets go of the microphone and its tap, and of the recorder so it cannot decode into a closed player.
@@ -143,6 +149,8 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
 
  useEffect(()=>{if(!recording)return;const t=setInterval(()=>setRecordSeconds(s=>s+1),1000);return()=>clearInterval(t);},[recording]);
  // A longer notice, such as a list of files that were skipped, stays up long enough to read.
+ // A visitor learns once, on arrival, what the demo can and cannot do.
+ useEffect(()=>{if(guest)setNotice('This is the demo project: editing, recording and export work here. The AI and saving ask you to sign in.');},[guest]);
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(''),5000+Math.max(0,notice.length-60)*50);return()=>clearTimeout(t);},[notice]);
 
  /**
@@ -269,10 +277,10 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
  },[buffers,projectId,projectName]);
  // Autosave half a minute after the last change, so work survives a closed tab.
  useEffect(()=>{
-  if(!project.clips.length||project===savedAt.current||saving==='needs'||opening)return;
+  if(guest||!project.clips.length||project===savedAt.current||saving==='needs'||opening)return;
   if(saving==='saved')setSaving('idle');
   const timer=setTimeout(()=>void saveToLibrary(),30000);return()=>clearTimeout(timer);
- },[project,projectName,saveToLibrary,saving,opening]);
+ },[project,projectName,saveToLibrary,saving,opening,guest]);
  // Keep this browser's copy a moment after each change, with the jobs still running.
  useEffect(()=>{
   if(opening||!hadDraft.current&&!project.clips.length&&!jobs.pending.length)return;
@@ -483,7 +491,8 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
       <label className="project-name-label">Project name<input value={projectName} maxLength={50} onChange={e=>setProjectName(e.target.value)} onBlur={()=>{if(!projectName.trim())setProjectName('Untitled project');}}/></label>
       <button onClick={()=>filePicker.current?.click()}><FolderOpen size={15}/> Import audio</button>
       <a href="/score"><FileMusic size={15}/> Sheet music</a>
-      <div className="account-row"><span>{user.name}</span><button onClick={signOut} title="Sign out" aria-label="Sign out"><LogOut size={15}/></button></div>
+      {guest?<div className="account-row"><span>Visitor</span><button onClick={()=>startSignIn()} title="Sign in" aria-label="Sign in"><LogIn size={15}/></button></div>
+       :<div className="account-row"><span>{user.name}</span><button onClick={signOut} title="Sign out" aria-label="Sign out"><LogOut size={15}/></button></div>}
      </div>
     </details>
     <div className="history-buttons header-pill">
@@ -505,7 +514,8 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
    <div className="studio-header-actions">
     <label className="tempo-pill header-pill" title="Project tempo"><input type="number" aria-label="Project tempo" min={40} max={300} step={0.1} value={project.bpm}
      onChange={e=>{const bpm=Number(e.target.value);if(bpm>=40&&bpm<=300)commit(p=>({...p,bpm}));}}/><span>BPM</span><span className="time-signature">4/4</span></label>
-    {saving==='needs'?<button className="header-pill save-pill needs" onClick={()=>{allowSaving('/studio');setSaving('idle');}} title="Allow Orfeu to save to your Hugging Face account"><CloudUpload size={14}/><span>Allow saving</span></button>
+    {guest?<button className="header-pill save-pill needs" onClick={()=>startSignIn()} title="Saving keeps the project in your library, which needs an account"><LogIn size={14}/><span>Sign in to save</span></button>
+     :saving==='needs'?<button className="header-pill save-pill needs" onClick={()=>{allowSaving('/studio');setSaving('idle');}} title="Allow Orfeu to save to your Hugging Face account"><CloudUpload size={14}/><span>Allow saving</span></button>
      :<button className={'header-pill save-pill '+saving} onClick={()=>void saveToLibrary()} disabled={!project.clips.length||saving==='saving'||opening}
       title={saving==='saved'?'Saved to your library':'Save to your library'}>
       {saving==='saving'?<span className="spinner"/>:saving==='saved'&&project===savedAt.current?<Check size={14}/>:saving==='error'?<CloudOff size={14}/>:<Cloud size={14}/>}
@@ -596,7 +606,9 @@ export default function Studio({user,signOut,open={}}:{user:{name:string;storage
    <span>Unsaved work from {new Date(recovery.updatedAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}{recovery.jobs.length?', with jobs still running':''}.</span>
    <button onClick={()=>{location.href=location.pathname+'?'+(recovery.projectId?'project=':'draft=')+encodeURIComponent(recovery.key);}}>Open it</button>
    <button onClick={()=>{void forgetDraft(recovery.key).catch(()=>{});setRecovery(null);}}>Discard</button></div>}
-  {expired&&<div className="studio-notice expired" role="alert">Your sign-in expired. Your project is still here.
+  {expired&&guest&&<div className="studio-notice expired" role="alert">The AI runs on GPUs, so it needs an account. Your project stays in this browser.
+   <button onClick={()=>{setExpired(false);startSignIn();}}>Sign in</button><button onClick={()=>setExpired(false)}>Not now</button></div>}
+  {expired&&!guest&&<div className="studio-notice expired" role="alert">Your sign-in expired. Your project is still here.
    <button onClick={()=>{window.open('/auth/login?popup=1','orfeu-sign-in','width=520,height=730');setExpired(false);}}>Sign in again</button></div>}
  </div>;
 }

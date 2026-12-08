@@ -1789,3 +1789,79 @@ a.song-title {
   transition: none;
  }
 }
+
+/*Demo: what visitors can try without an account*/
+
+.demo-link {
+ @apply relative inline-flex items-center gap-[7px];
+ margin: 18px 0 0;
+ @apply text-[13px] text-hub-muted;
+}
+
+.demo-link:hover {
+ @apply text-accent;
+}
+
+.demo-lead {
+ @apply relative max-w-150;
+ margin: -10px auto 0;
+ @apply text-[15px] leading-[1.6] text-hub-muted;
+}
+
+.demo-grid {
+ @apply grid gap-4;
+ grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr));
+}
+
+.demo-card,.demo-ai {
+ @apply flex flex-col gap-[10px] p-[22px] rounded-[16px];
+ background: var(--hub-panel);
+ border: 1px solid var(--hub-line);
+}
+
+.demo-card h2,.demo-ai h2 {
+ @apply text-[17px] font-semibold text-hub-ink;
+ margin: 0;
+}
+
+.demo-card p,.demo-ai p {
+ @apply flex-1 text-[13px] leading-[1.6] text-hub-muted;
+ margin: 0;
+}
+
+.demo-icon {
+ @apply inline-flex items-center justify-center w-10 h-10 rounded-[12px] text-accent;
+ background: #ff71331f;
+}
+
+.demo-actions {
+ @apply flex flex-wrap items-center gap-[14px];
+ margin: 6px 0 0;
+}
+
+.demo-open {
+ @apply inline-flex items-center h-[38px] rounded-[19px] text-[13px] font-semibold;
+ padding: 0 18px;
+ background: var(--accent);
+ @apply text-[#fff];
+}
+
+.demo-restart {
+ @apply inline-flex items-center gap-[6px] text-[12px] text-hub-faint;
+}
+
+.demo-restart:hover,.demo-ai a:hover {
+ @apply text-accent;
+}
+
+.demo-ai {
+ @apply flex-row items-start gap-4;
+}
+
+.demo-ai div {
+ @apply flex flex-col gap-[10px];
+}
+
+.demo-ai a {
+ @apply inline-flex items-center gap-[6px] text-[13px] text-hub-muted;
+}

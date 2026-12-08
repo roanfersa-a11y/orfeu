@@ -106,6 +106,7 @@ export default function SignIn({title=<>Your music.<br/>Written down.</>,blurb='
     embedded pages apart. <button type="button" className="link-button" onClick={allowAccess}>Continue here</button> or{' '}
     <a href="/" target="_blank" rel="noopener noreferrer">open Orfeu in its own tab</a>.</p>}
    {retry&&<p className="error-message" role="alert">Sign-in didn’t complete. Please try again.</p>}
+   {!back.startsWith('/demo')&&<p className="sign-in-demo"><a href="/demo">Just looking? Try the score player and the studio without an account</a></p>}
   </div>
  </section>;
 }

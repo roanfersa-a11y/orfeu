@@ -651,3 +651,13 @@ h1,h2,h3,.panel-intro h1 {
   padding: 9px 12px;
  }
 }
+
+.sign-in-content>.sign-in-demo {
+ @apply text-[13px] leading-[1.5];
+ margin: 18px 0 0;
+}
+.sign-in-demo a {
+ color: var(--accent);
+ text-decoration: underline;
+ text-underline-offset: 2px;
+}

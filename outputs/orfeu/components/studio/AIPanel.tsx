@@ -89,6 +89,7 @@ export default function AIPanel({project,selection,create,jobs,download,close,ad
   */
  async function enhance(){
   if(enhancing)return;
+  if(jobs.guest){signedOut();return;}
   if(!prompt.trim()){setError('Describe the sound first, then enhance it.');return;}
   setEnhancing(true);setError('');
   try{

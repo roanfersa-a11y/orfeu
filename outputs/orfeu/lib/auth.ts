@@ -42,7 +42,7 @@ export type OAuthFlow={state:string;verifier:string;expires:number;popup?:boolea
 /** How long a Orfeu account stays signed in on a browser that keeps using it: thirty days from its last renewal. */
 export const ORFEU_SESSION=30*24*60*60;
 /** Pages sign-in may return to. A fixed list, so the parameter can never become an open redirect. */
-const RETURNS=new Set(['/','/score','/studio','/generate','/library','/home']);
+const RETURNS=new Set(['/','/score','/studio','/generate','/library','/home','/demo','/demo/score','/demo/studio']);
 export const returnPath=(value:string|null)=>value&&RETURNS.has(value)?value:'/';
 const devGlobal=globalThis as typeof globalThis & {orfeuSessionKey?:Buffer};
 function key(){

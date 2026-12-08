@@ -1,5 +1,5 @@
 'use client';
-import {Compass,House,AudioLines,SlidersHorizontal,FileMusic,Library,Link2,LogIn,LogOut} from 'lucide-react';
+import {Compass,House,AudioLines,SlidersHorizontal,FileMusic,Library,Link2,LogIn,LogOut,PlayCircle} from 'lucide-react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import Logo from '@/components/Logo';
@@ -9,13 +9,15 @@ import {startSignIn} from '@/lib/sign-in';
 import {useSession} from './session';
 import {SongsProvider} from '@/components/songs/useSongs';
 
-export type Section='explore'|'home'|'generate'|'library'|'song';
+export type Section='explore'|'home'|'generate'|'library'|'song'|'demo';
 const NAV=[
  {id:'explore',href:'/',label:'Explore',icon:Compass},{id:'home',href:'/home',label:'Home',icon:House},
  {id:'generate',href:'/generate',label:'Generate',icon:AudioLines},
  {id:'studio',href:'/studio',label:'Studio',icon:SlidersHorizontal},{id:'score',href:'/score',label:'Score',icon:FileMusic},
  {id:'library',href:'/library',label:'Library',icon:Library},
 ] as const;
+/** Visitors without an account also get the demo, which needs none. */
+const DEMO={id:'demo',href:'/demo',label:'Demo',icon:PlayCircle} as const;
 
 function GuestAccount(){
  return <button className="hub-account hub-sign-in" onClick={()=>startSignIn()}><LogIn size={16}/><span>Sign in</span></button>;
@@ -32,7 +34,7 @@ export default function AppShell({children}:{children:React.ReactNode}){
  return <SongsProvider user={user}><PlayerProvider key={user?.id??'guest'}><div className="hub">
   <nav className="hub-nav" aria-label="Orfeu">
    <Logo className="hub-logo" size={26}/>
-   <ul>{NAV.map(item=>{const Icon=item.icon,content=<><Icon size={17}/><span>{item.label}</span></>;
+   <ul>{(user?NAV:[...NAV,DEMO]).map(item=>{const Icon=item.icon,content=<><Icon size={17}/><span>{item.label}</span></>;
     // Entering the editors starts a document so their recording/job unload guards also cover Back.
     return <li key={item.id}>{item.id==='studio'||item.id==='score'?<a href={item.href}>{content}</a>
      :<Link href={item.href} aria-current={pathname===item.href?'page':undefined}>{content}</Link>}</li>;})}</ul>

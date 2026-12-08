@@ -1,6 +1,7 @@
 'use client';
 import {useState} from 'react';
-import {Search} from 'lucide-react';
+import Link from 'next/link';
+import {PlayCircle,Search} from 'lucide-react';
 import PromptBox from '@/components/home/PromptBox';
 import PublicSongs,{usePublicSongs} from './PublicSongs';
 import type {User} from '@/components/shell/session';
@@ -15,6 +16,7 @@ export default function Explore({user}:{user:User|null}){
   <section className="home-hero">
    <h1>{user?`What should we make, ${user.handle}?`:'Describe a song. Orfeu makes it.'}</h1>
    <PromptBox user={user}/>
+   {!user&&<Link className="demo-link" href="/demo"><PlayCircle size={15}/> No account? Try the score player and the studio</Link>}
   </section>
   <section className="explore-songs" aria-label="Songs people shared">
    <header><div><h2>Explore</h2><p>Songs people made with Orfeu and shared.</p></div>

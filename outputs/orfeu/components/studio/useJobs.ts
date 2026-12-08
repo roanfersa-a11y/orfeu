@@ -33,7 +33,9 @@ export function targetOf(project:Project,selection:Selection):Target|null{
 export function targetSignature(target:Target){
  return JSON.stringify([target.start,target.end,target.clips.map(c=>[c.id,c.buffer,c.offset,c.duration,c.start,c.muted]).sort()]);
 }
-type Deps={player:Player;buffers:Map<string,AudioBuffer>;project:()=>Project;playhead:()=>number;commit:(fn:(p:Project)=>Project)=>void;signedOut:()=>void;pause:()=>void};
+type Deps={player:Player;buffers:Map<string,AudioBuffer>;project:()=>Project;playhead:()=>number;commit:(fn:(p:Project)=>Project)=>void;signedOut:()=>void;pause:()=>void;
+ /** True while nobody is signed in: jobs then ask for an account instead of reaching the engines. */
+ guest?:boolean};
 /** One track of a result. `muted` items (an original backing kept for reference) stay silent when the take is used. */
 type Placed={name:string;buffer:AudioBuffer;muted?:boolean;score?:false};
 /** `job` hears a Modal job's server ID, which makes the job resumable after a refresh. */
@@ -58,7 +60,7 @@ type Results={restyle:Edited;rewrite:Edited;cover:CoverResult;extend:Edited;part
 type Kind=keyof Params;
 type Keep={kind:Kind;params:Params[Kind];began?:number};
 const MAX=240,SCORE_MAX=300;
-export function useJobs({player,buffers,project,playhead,commit,signedOut,pause}:Deps){
+export function useJobs({player,buffers,project,playhead,commit,signedOut,pause,guest=false}:Deps){
  const [jobs,setJobs]=useState<Job[]>([]);
  // Modal jobs with a server ID: the studio keeps these in its local draft and resumes them after a refresh.
  const [pending,setPending]=useState<PendingJob[]>([]);
@@ -70,6 +72,7 @@ export function useJobs({player,buffers,project,playhead,commit,signedOut,pause}
   if(!file)throw new Error('The engine did not return that audio.');return player.decode(await fetchResult(file,signal));
  },[player]);
  const run=useCallback((label:string,start:number,end:number,tracks:string[],work:Work,keep?:Keep)=>{
+  if(guest){signedOut();return;}
   const id=uid(),controller=new AbortController(),began=keep?.began??Date.now();controllers.current.set(id,controller);
   setJobs(list=>[...list,{id,label,status:'Starting…',start,end,tracks,began,running:null,progress:null,etaAt:null,queue:null}]);
   const update=(patch:Partial<Job>)=>{if(alive.current)setJobs(list=>list.map(j=>j.id===id?{...j,...patch}:j));};
@@ -84,7 +87,7 @@ export function useJobs({player,buffers,project,playhead,commit,signedOut,pause}
    if(error instanceof SignedOut)signedOut();
    update({error:error instanceof Error?error.message:'That could not finish.'});
   }).finally(()=>controllers.current.delete(id));
- },[signedOut]);
+ },[signedOut,guest]);
  const cancel=useCallback((id:string)=>{
   controllers.current.get(id)?.abort();setJobs(list=>list.filter(j=>j.id!==id));setPending(list=>list.filter(p=>p.id!==id));
  },[]);
@@ -261,5 +264,5 @@ export function useJobs({player,buffers,project,playhead,commit,signedOut,pause}
  };
  // Running jobs a refresh would lose: on the Hugging Face Spaces, or not started on Modal yet.
  const fragile=jobs.some(j=>!j.error&&!pending.some(p=>p.id===j.id));
- return {jobs,pending,fragile,resume,cancel,pause,source,restyle,rewrite,cover,readScore,words,stems,extend,part,generate,plan,dismiss:(id:string)=>setJobs(list=>list.filter(j=>j.id!==id))};
+ return {jobs,pending,fragile,guest,resume,cancel,pause,source,restyle,rewrite,cover,readScore,words,stems,extend,part,generate,plan,dismiss:(id:string)=>setJobs(list=>list.filter(j=>j.id!==id))};
 }

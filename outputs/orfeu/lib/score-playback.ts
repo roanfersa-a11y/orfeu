@@ -9,7 +9,7 @@ export class SampleCache {
  private samples=new Map<string,AudioBuffer>();
  private pending=new Map<string,Promise<AudioBuffer>>();
  private bytes=0;
- async load(context:AudioContext,bank:string,pitch:number){
+ async load(context:BaseAudioContext,bank:string,pitch:number){
   const key=`${bank}:${pitch}`,cached=this.samples.get(key);
   if(cached){this.samples.delete(key);this.samples.set(key,cached);return cached;}
   const pending=this.pending.get(key);if(pending)return pending;
@@ -30,10 +30,14 @@ export class SampleCache {
  }
 }
 
-/** `chords` adds abcjs's backing from the chord names: a bass and chord pattern that is not in the notation. */
-export async function prepareScore(context:AudioContext,tune:TuneObject,program:number,speed:number,chords:boolean,cache:SampleCache,isCurrent=()=>true):Promise<Playback>{
+function bankOf(program:number){
  const bank=instruments.find(item=>item.program===program)?.sample;
  if(!bank)throw new Error('Unsupported instrument.');
+ return bank;
+}
+
+/** The notes abcjs plays for a tune, in seconds, and how long it lasts. */
+function scoreNotes(tune:TuneObject,program:number,speed:number,chords:boolean){
  const sequence=tune.setUpAudio({program,chordsOff:!chords}),meter=tune.getMeterFraction();
  const seconds=tune.millisecondsPerMeasure()*100/speed/1000/(meter.den?meter.num/meter.den:1);
  const notes:Note[]=sequence.tracks.flatMap(track=>track.flatMap(event=>{
@@ -41,6 +45,10 @@ export async function prepareScore(context:AudioContext,tune:TuneObject,program:
   const gap=Math.min(event.gap||0,event.duration*2/3);
   return [{pitch:event.pitch,start:event.start*seconds,end:(event.start+event.duration-gap)*seconds,volume:event.volume/96,cents:('cents' in event?Number(event.cents):0)||0}];
  })).sort((a,b)=>a.start-b.start);
+ return {notes,duration:sequence.totalDuration*seconds+.2};
+}
+
+async function loadSamples(context:BaseAudioContext,bank:string,notes:Note[],cache:SampleCache,isCurrent=()=>true){
  const samples=new Map<number,AudioBuffer>();
  const pitches=[...new Set(notes.map(note=>note.pitch))];
  let next=0;
@@ -48,7 +56,44 @@ export async function prepareScore(context:AudioContext,tune:TuneObject,program:
   while(next<pitches.length&&isCurrent()){const pitch=pitches[next++];samples.set(pitch,await cache.load(context,bank,pitch));}
  }));
  if(!isCurrent())throw new Error('Playback selection changed.');
- const duration=sequence.totalDuration*seconds+.2;
+ return samples;
+}
+
+/**
+ * Render a tune to audio buffers without playing it: the written notes, and
+ * the bass and chord backing abcjs adds from the chord names, apart, so each
+ * can sit on its own track.
+ */
+export async function renderScore(tune:TuneObject,program:number,cache:SampleCache,rate=44100){
+ const bank=bankOf(program),written=scoreNotes(tune,program,100,false),full=scoreNotes(tune,program,100,true);
+ // The backing is what the chord pass adds to the written notes.
+ const left=new Map<string,number>();
+ for(const note of written.notes){const key=`${note.pitch}@${note.start.toFixed(4)}`;left.set(key,(left.get(key)??0)+1);}
+ const backing=full.notes.filter(note=>{const key=`${note.pitch}@${note.start.toFixed(4)}`,count=left.get(key)??0;if(!count)return true;left.set(key,count-1);return false;});
+ const duration=Math.max(written.duration,full.duration)+.4;
+ async function render(notes:Note[]){
+  const context=new OfflineAudioContext(2,Math.ceil(duration*rate),rate);
+  const samples=await loadSamples(context,bank,notes,cache);
+  for(const note of notes){
+   const sample=samples.get(note.pitch)!,rate=2**(note.cents/1200);
+   const source=context.createBufferSource(),envelope=context.createGain();
+   source.buffer=sample;source.playbackRate.value=rate;
+   envelope.gain.setValueAtTime(note.volume,note.start);envelope.gain.setValueAtTime(note.volume,note.end);
+   envelope.gain.linearRampToValueAtTime(0,note.end+.2);
+   source.connect(envelope);envelope.connect(context.destination);
+   source.start(note.start);source.stop(note.end+.2);
+  }
+  return context.startRendering();
+ }
+ const [melody,band]=await Promise.all([render(written.notes),render(backing)]);
+ return {melody,band,duration};
+}
+
+/** `chords` adds abcjs's backing from the chord names: a bass and chord pattern that is not in the notation. */
+export async function prepareScore(context:AudioContext,tune:TuneObject,program:number,speed:number,chords:boolean,cache:SampleCache,isCurrent=()=>true):Promise<Playback>{
+ const bank=bankOf(program);
+ const {notes,duration}=scoreNotes(tune,program,speed,chords);
+ const samples=await loadSamples(context,bank,notes,cache,isCurrent);
  return {duration,start(ctx,destination,offset,onEnd){
   const origin=ctx.currentTime-offset,active=new Set<AudioBufferSourceNode>();
   let index=0,stopped=false;
